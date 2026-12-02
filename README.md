@@ -75,11 +75,8 @@ BASE_PATH=/2026-tl-eval/ npm run build
 В интерфейсе движка она называется «Архив: версия до новой канвы · 22 слайда».
 Локальный маршрут: `/s/corporate-eval-before-rewrite`.
 
-Оформление следует `template white.svg`: фоны из `backgrounds/`,
-SB Sans Display для заголовков и текста,
-чёрный и белый фон, голубые акценты. Шрифт подключён локально.
-Файлы SB Sans Display (Regular, Medium, Bold) взяты из официального CDN,
-указанного в [документации Plasma](https://plasma.sberdevices.ru/sdds-sbcom/components/typography/).
+В оформлении использованы фоны из `backgrounds/`, Arial для заголовков
+и текста, чёрный и белый фон и голубые акценты.
 QR-коды находятся в `slides/corporate-eval/assets/`.
 Telegram использует оригинальное изображение `qr-telegram-reference.png`
 из презентации-примера: градиент, аватар и подпись канала.

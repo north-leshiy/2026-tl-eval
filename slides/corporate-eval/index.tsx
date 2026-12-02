@@ -4,10 +4,6 @@ import type { ReactNode } from 'react';
 import bgWhite from '../../backgrounds/page white.svg';
 import bgCover from '../../backgrounds/face.svg';
 import bgClosing from '../../backgrounds/last page 1.svg';
-import montserrat from './assets/montserrat-variable.ttf';
-import sbSansRegular from './assets/sb-sans-display-regular.woff2';
-import sbSansMedium from './assets/sb-sans-display-medium.woff2';
-import sbSansBold from './assets/sb-sans-display-bold.woff2';
 import qrTelegram from './assets/qr-telegram-reference.png';
 import qrThanks from './assets/qr-thanks.svg';
 import clientsImg from './assets/techweek/clients.svg';
@@ -23,26 +19,9 @@ import kordonMark from './assets/techweek/products/kordon-mark.svg';
 import artelMark from './assets/techweek/products/artel-mark.svg';
 import talentmindLogo from './assets/techweek/products/talentmind.svg';
 
-// Register the local font once, including after hot reloads.
-const FONT_STYLE_ID = 'osd-font-corporate-eval';
-if (typeof document !== 'undefined') {
-  let style = document.getElementById(FONT_STYLE_ID);
-  if (!style) {
-    style = document.createElement('style');
-    style.id = FONT_STYLE_ID;
-    document.head.appendChild(style);
-  }
-  style.textContent = `
-@font-face { font-family: 'Montserrat'; src: url('${montserrat}') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: 'SB Sans Display'; src: url('${sbSansRegular}') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'SB Sans Display'; src: url('${sbSansMedium}') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: 'SB Sans Display'; src: url('${sbSansBold}') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-`;
-}
-
 export const design: DesignSystem = {
   palette: { bg: '#ffffff', text: '#000000', accent: '#00b0ff' },
-  fonts: { display: '"SB Sans Display", sans-serif', body: '"SB Sans Display", sans-serif' },
+  fonts: { display: 'Arial, "Liberation Sans", sans-serif', body: 'Arial, "Liberation Sans", sans-serif' },
   typeScale: { hero: 96, body: 48 },
   radius: 20,
 };
