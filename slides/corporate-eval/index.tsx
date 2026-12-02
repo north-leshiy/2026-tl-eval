@@ -37,12 +37,13 @@ const styles = `
   font-family: var(--osd-font-body); font-size: var(--osd-size-body); line-height: 1.4;
   background: var(--osd-bg); color: var(--osd-text);
   --muted: #656565; --line: #d5d5d5; --highlight: #0079ad;
+  --section-gap: 56px; --column-gap: 48px; --card-padding: 40px;
 }
 .eval-page .theme-background { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; }
 .eval-page > :not(.theme-background):not(style) { position: relative; }
 .eval-page h2 {
   color: inherit; font-family: var(--osd-font-display); font-size: 96px;
-  font-weight: 700; line-height: 1.1; letter-spacing: -2.6px; margin: 0 0 48px;
+  font-weight: 700; line-height: 1.1; letter-spacing: -2.6px; margin: 0 0 var(--section-gap);
 }
 .eval-page p { margin: 0 0 32px; }
 .eval-page .lead { font-size: 56px; line-height: 1.35; }
@@ -53,7 +54,8 @@ const styles = `
 .eval-page ol { list-style-type: decimal; }
 .eval-page li { padding-left: 8px; }
 .eval-page li::marker { color: var(--highlight); }
-.eval-page .spaced li { margin-bottom: 28px; }
+.eval-page :is(ul, ol) > li + li { margin-top: 16px; }
+.eval-page .spaced > li + li { margin-top: 32px; }
 .eval-page .formula { font-size: 72px; line-height: 1.2; font-weight: 700; color: var(--highlight); margin: 48px 0 40px; }
 .eval-page .eyebrow { color: var(--muted); font-size: 36px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; margin-bottom: 72px; }
 .eval-page.cover, .eval-page.divider, .eval-page.closing { padding-top: 64px; background: #000; color: #fff; --highlight: #00b0ff; --muted: #d5d5d5; }
@@ -64,18 +66,17 @@ const styles = `
 .eval-page.divider h2 { max-width: 1260px; margin-top: 290px; }
 .eval-page.divider p { max-width: 1180px; font-size: 48px; margin-top: 48px; }
 .eval-page dl { margin: 0; }
-.eval-page dl > div { display: grid; grid-template-columns: 550px 1fr; gap: 48px; padding: 24px 0; border-top: 2px solid var(--line); }
+.eval-page dl > div { display: grid; grid-template-columns: 550px 1fr; gap: var(--column-gap); padding: 28px 0; border-top: 2px solid var(--line); }
 .eval-page dt { color: var(--highlight); font-weight: 700; }
 .eval-page dd { margin: 0; }
 .eval-page .levels, .eval-page .compact { font-size: 48px; }
 .eval-page .compact > div { grid-template-columns: 520px 1fr; }
-.eval-page table { width: 100%; border-collapse: collapse; font-size: 48px; line-height: 1.35; margin: 0; }
-.eval-page th, .eval-page td { padding: 24px 28px 24px 0; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+.eval-page table { width: 100%; border-collapse: collapse; font-size: 48px; line-height: 1.4; margin: 0; }
+.eval-page th, .eval-page td { padding: 24px var(--column-gap) 24px 0; border-bottom: 2px solid var(--line); text-align: left; vertical-align: top; }
+.eval-page tr > :last-child { padding-right: 0; }
 .eval-page th { color: var(--highlight); font-weight: 700; }
-.eval-page .audience-table { line-height: 1.25; }
-.eval-page .audience-table th, .eval-page .audience-table td { padding-top: 8px; padding-bottom: 8px; }
 .eval-page .metrics { margin-top: 40px; }
-.eval-page .metrics th { width: 460px; }
+.eval-page .metrics th { width: 520px; }
 .eval-page .example { font-size: 64px; line-height: 1.3; color: var(--highlight); margin-bottom: 40px; }
 .eval-page .hero-number { font-size: 152px; line-height: 1; font-weight: 700; color: var(--highlight); letter-spacing: -5px; margin: 40px 0 32px; }
 .eval-page .page-number { position: absolute !important; left: 1812.25px; top: 43.68px; width: 78.2px; height: 78.2px; display: flex; align-items: center; justify-content: center; font-size: 36px; line-height: 1; font-weight: 500; color: #838383; }
@@ -92,33 +93,29 @@ const styles = `
 .eval-page.closing .qr-label-accent { color: #00b0ff; }
 .eval-page .intro-bio-list { font-size: 48px; line-height: 1.35; }
 .eval-page[data-source-id="about"] h2 { margin-bottom: 32px; }
-.eval-page .intro-bio-list > li { margin-bottom: 12px; }
-.eval-page .intro-bio-list > li:last-child { margin-bottom: 0; }
-.eval-page .intro-bio-list .intro-details { margin-top: 12px; }
-.eval-page .intro-details li { margin-bottom: 12px; }
-.eval-page .intro-details li:last-child { margin-bottom: 0; }
-.eval-page .intro-conf-logos { display: grid; grid-template-columns: repeat(8, 1fr); align-items: center; gap: 24px; margin: 16px 0 8px; }
+.eval-page .intro-bio-list .intro-details { margin-top: 16px; }
+.eval-page .intro-conf-logos { display: grid; grid-template-columns: repeat(8, 1fr); align-items: center; gap: 32px; margin: 20px 0 12px; }
 .eval-page .intro-conf-logos img { width: 100%; height: 48px; object-fit: contain; filter: grayscale(1); }
 .eval-page .intro-highlight { color: var(--highlight); }
 .eval-page .intro-clients-image { position: absolute !important; left: 64px; top: 120px; width: 1690px; height: 950.625px; }
-.eval-page .intro-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.eval-page .intro-product { border: 2px solid var(--line); border-radius: var(--osd-radius); padding: 32px; min-height: 650px; }
+.eval-page .intro-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--column-gap); }
+.eval-page .intro-product { border: 2px solid var(--line); border-radius: var(--osd-radius); padding: var(--card-padding); min-height: 650px; }
 .eval-page .intro-product-logo { height: 120px; display: flex; align-items: center; gap: 18px; }
 .eval-page .intro-product-mark { width: 80px; height: 80px; flex: none; }
 .eval-page .intro-product-name { font-size: 56px; font-weight: 700; letter-spacing: -1px; white-space: nowrap; }
 .eval-page .intro-product-ai { color: #b38326; }
 .eval-page .intro-talentmind { width: 320px; height: 102.4px; object-fit: contain; }
 .eval-page .intro-product p { font-size: 48px; line-height: 1.4; margin: 40px 0 0; }
-.eval-page .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
-.eval-page .scope-card { border: 2px solid #d5d5d5; border-radius: var(--osd-radius); padding: 32px 36px; background: #f5f5f5; }
+.eval-page .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--section-gap); }
+.eval-page .scope-card { border: 2px solid var(--line); border-radius: var(--osd-radius); padding: var(--card-padding); background: #f5f5f5; }
 .eval-page .scope-card.scope-in { border-color: #00b0ff; background: #effaff; }
 .eval-page .scope-label { font-size: 36px; font-weight: 700; color: #777; margin: 0 0 16px; }
 .eval-page .scope-in .scope-label { color: var(--highlight); }
 .eval-page .scope-card h3 { font-size: 60px; line-height: 1.15; font-weight: 700; margin: 0 0 24px; }
-.eval-page .scope-node { border: 1px solid #c5c5c5; border-radius: calc(var(--osd-radius) / 2); background: #fff; padding: 8px; text-align: center; font-size: 44px; line-height: 1.2; }
+.eval-page .scope-node { border: 1px solid #c5c5c5; border-radius: calc(var(--osd-radius) / 2); background: #fff; padding: 20px 24px; text-align: center; font-size: 44px; line-height: 1.25; }
 .eval-page .scope-agent { font-weight: 700; }
 .eval-page .scope-in .scope-agent { color: var(--highlight); border-color: #00b0ff; }
-.eval-page .scope-arrow { height: 32px; font-size: 40px; line-height: 32px; text-align: center; color: #777; }
+.eval-page .scope-arrow { height: 48px; font-size: 40px; line-height: 48px; text-align: center; color: #777; }
 .eval-page .audience-question { display: grid; grid-template-columns: 100px 1fr; gap: 48px; padding: 48px 0; border-top: 2px solid #d5d5d5; }
 .eval-page .question-number { font-size: 48px; color: var(--highlight); font-weight: 700; padding-top: 12px; }
 .eval-page .audience-question p { font-size: 64px; line-height: 1.3; margin: 0; }
@@ -126,48 +123,49 @@ const styles = `
 .eval-page .agenda-part { border-left: 8px solid #00b0ff; padding: 20px 48px 40px; }
 .eval-page .agenda-part > span { color: var(--highlight); font-size: 48px; }
 .eval-page .agenda-part h3 { font-size: 128px; line-height: 1.1; font-weight: 700; margin: 32px 0 0; }
-.eval-page .harness-nesting { position: relative; width: 1690px; height: 710px; margin-top: 40px; }
-.eval-page .harness-layer { position: absolute; border: 3px solid #00b0ff; border-radius: var(--osd-radius); padding: 24px 32px; box-sizing: border-box; }
-.eval-page .harness-layer h3 { font-size: 52px; line-height: 1.15; font-weight: 700; margin: 0 0 8px; }
-.eval-page .harness-layer p { font-size: 44px; line-height: 1.25; margin: 0; }
+.eval-page .harness-nesting { position: relative; width: 1690px; height: 752px; }
+.eval-page .harness-layer { position: absolute; border: 3px solid #00b0ff; border-radius: var(--osd-radius); padding: 28px var(--card-padding); box-sizing: border-box; }
+.eval-page .harness-layer h3 { font-size: 48px; line-height: 1.15; font-weight: 700; margin: 0 0 12px; }
+.eval-page .harness-layer p { font-size: 40px; line-height: 1.25; margin: 0; }
 .eval-page .layer-corporate { inset: 0; background: #e8f7ff; }
-.eval-page .layer-soft { left: 70px; top: 150px; width: 1550px; height: 510px; background: #f0fbff; }
-.eval-page .layer-hard { left: 140px; top: 300px; width: 1410px; height: 310px; background: #f8fdff; }
-.eval-page .layer-llm { left: 210px; top: 450px; width: 1270px; height: 110px; background: #fff; display: flex; align-items: center; gap: 72px; }
+.eval-page .layer-soft { left: 80px; right: 80px; top: 172px; bottom: 32px; background: #f0fbff; }
+.eval-page .layer-hard { left: 160px; right: 160px; top: 344px; bottom: 64px; background: #f8fdff; }
+.eval-page .layer-llm { left: 240px; right: 240px; top: 516px; bottom: 96px; background: #fff; display: flex; align-items: center; gap: 72px; }
 .eval-page .layer-llm h3 { margin: 0; }
 .eval-page[data-source-id="strategic-asset"] h2, .eval-page[data-source-id="strategic-asset-more"] h2,
-.eval-page[data-source-id="asset-classification"] h2, .eval-page[data-source-id="expertise-loop"] h2 { margin-bottom: 32px; }
-.eval-page .strategy-table { table-layout: fixed; line-height: 1.25; }
-.eval-page .strategy-table th, .eval-page .strategy-table td { padding: 8px 24px 8px 0; }
-.eval-page .strategy-table th:first-child { width: 500px; }
+.eval-page[data-source-id="asset-classification"] h2, .eval-page[data-source-id="expertise-loop"] h2 { margin-bottom: 48px; }
+.eval-page .strategy-table { table-layout: fixed; font-size: 44px; line-height: 1.35; }
+.eval-page .strategy-table :is(th, td) { padding-block: 16px; }
+.eval-page .strategy-table th:first-child { width: 520px; }
 .eval-page .strategy-table thead th { color: #656565; }
-.eval-page .asset-row { display: grid; grid-template-columns: 400px 660px 1fr; align-items: center; gap: 32px; border-top: 2px solid #d5d5d5; padding: 6px 0; font-size: 48px; line-height: 1.2; }
+.eval-page .asset-row { display: grid; grid-template-columns: 368px 720px 1fr; align-items: start; gap: var(--column-gap); border-top: 2px solid var(--line); padding: 16px 0; font-size: 44px; line-height: 1.3; }
 .eval-page .asset-row > strong { font-weight: 700; }
 .eval-page .asset-status { color: #656565; }
 .eval-page .asset-owned { color: var(--highlight); }
-.eval-page .asset-assumption { font-size: 40px; line-height: 1.35; color: #656565; margin: 24px 0 0; }
+.eval-page .asset-assumption { font-size: 36px; line-height: 1.35; color: var(--muted); margin: 32px 0 0; }
 .eval-page .expertise-grid { display: grid; grid-template-columns: 730px 900px; gap: 60px; }
-.eval-page .knowledge-stage { border-left: 4px solid #00b0ff; padding-left: 24px; margin-bottom: 24px; }
+.eval-page .knowledge-stage { border-left: 4px solid #00b0ff; padding-left: 32px; }
+.eval-page .knowledge-stage + .knowledge-stage { margin-top: 32px; }
 .eval-page .knowledge-stage > span { display: block; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--highlight); }
-.eval-page .knowledge-stage p { font-size: 48px; line-height: 1.3; margin: 8px 0 0; }
+.eval-page .knowledge-stage p { font-size: 46px; line-height: 1.35; margin: 12px 0 0; }
 .eval-page .expertise-cycle { position: relative; width: 900px; height: 620px; }
 .eval-page .expertise-cycle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .eval-page .expertise-cycle svg > path { fill: none; stroke: #727272; stroke-width: 4; stroke-linejoin: round; marker-end: url(#expertise-arrow); }
-.eval-page .cycle-box { position: absolute; display: flex; justify-content: center; align-items: center; text-align: center; border: 3px solid #00b0ff; background: #effaff; font-size: 44px; line-height: 1.2; border-radius: var(--osd-radius); }
-.eval-page .cycle-expertise { left: 225px; top: 0; width: 450px; height: 112px; }
+.eval-page .cycle-box { position: absolute; display: flex; justify-content: center; align-items: center; box-sizing: border-box; padding: 16px 24px; text-align: center; border: 3px solid #00b0ff; background: #effaff; font-size: 36px; line-height: 1.25; border-radius: var(--osd-radius); }
+.eval-page .cycle-expertise { left: 225px; top: 0; width: 450px; height: 128px; }
 .eval-page .cycle-improve { left: 630px; top: 240px; width: 270px; height: 144px; }
-.eval-page .cycle-eval { left: 225px; top: 508px; width: 450px; height: 112px; }
+.eval-page .cycle-eval { left: 225px; top: 492px; width: 450px; height: 128px; }
 .eval-page .cycle-weakness { left: 0; top: 240px; width: 270px; height: 144px; }
 .eval-page .cycle-box > span { width: 100%; }
-.eval-page .cycle-center { position: absolute; left: 275px; top: 250px; width: 350px; text-align: center; font-size: 44px; line-height: 1.3; color: var(--highlight); }
-.eval-page .change-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.eval-page .change-inputs > div { height: 144px; border: 2px solid #d5d5d5; border-radius: var(--osd-radius); padding: 16px 24px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 48px; line-height: 1.2; }
+.eval-page .cycle-center { position: absolute; left: 275px; top: 265px; width: 350px; text-align: center; font-size: 36px; line-height: 1.3; color: var(--highlight); }
+.eval-page .change-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px var(--column-gap); }
+.eval-page .change-inputs > div { min-height: 144px; border: 2px solid var(--line); border-radius: var(--osd-radius); padding: 24px 32px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.25; }
 .eval-page .change-connector { height: 80px; text-align: center; font-size: 64px; line-height: 80px; color: var(--highlight); }
-.eval-page .change-outputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.eval-page .change-outputs > div { background: #effaff; border-top: 6px solid #00b0ff; border-radius: var(--osd-radius); padding: 24px; min-height: 240px; text-align: center; }
+.eval-page .change-outputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--column-gap); }
+.eval-page .change-outputs > div { background: #effaff; border-top: 6px solid #00b0ff; border-radius: var(--osd-radius); padding: 32px var(--card-padding); min-height: 240px; text-align: center; }
 .eval-page.closing .thanks-qr img { border-radius: calc(var(--osd-radius) / 2); }
-.eval-page .change-outputs h3 { font-size: 64px; line-height: 1.1; font-weight: 700; margin: 0 0 12px; }
-.eval-page .change-outputs p { font-size: 48px; line-height: 1.25; margin: 0; }
+.eval-page .change-outputs h3 { font-size: 60px; line-height: 1.1; font-weight: 700; margin: 0 0 20px; }
+.eval-page .change-outputs p { font-size: 44px; line-height: 1.3; margin: 0; }
 
 `;
 
@@ -392,7 +390,7 @@ const ExpertiseLoop: Page = () => (
       <div className="expertise-cycle" role="img" aria-label="Цикл: инженерная экспертиза, улучшение харнеса, корпоративный eval, выявление слабых мест. Результат — рост эффективности.">
         <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
           <defs><marker id="expertise-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M2 2L10 6L2 10" fill="none" stroke="#727272" strokeWidth="2" /></marker></defs>
-          <path d="M750 56H850V218" /><path d="M850 384V564H770" /><path d="M250 564H150V406" /><path d="M150 240V56H230" />
+          <path d="M750 64H850V218" /><path d="M850 384V556H770" /><path d="M250 556H150V406" /><path d="M150 240V64H230" />
         </svg>
         <div className="cycle-box cycle-expertise"><span>Инженерная<br />экспертиза</span></div>
         <div className="cycle-box cycle-improve"><span>Улучшение<br />харнеса</span></div>
