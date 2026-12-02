@@ -5,8 +5,23 @@ import bgWhite from '../../backgrounds/page white.svg';
 import bgCover from '../../backgrounds/face.svg';
 import bgClosing from '../../backgrounds/last page 1.svg';
 import montserrat from './assets/montserrat-variable.ttf';
+import sbSansRegular from './assets/sb-sans-display-regular.woff2';
+import sbSansMedium from './assets/sb-sans-display-medium.woff2';
+import sbSansBold from './assets/sb-sans-display-bold.woff2';
 import qrTelegram from './assets/qr-telegram-reference.png';
 import qrThanks from './assets/qr-thanks.svg';
+import clientsImg from './assets/techweek/clients.svg';
+import logoAgenticdevconf from './assets/techweek/conf-logos/agenticdevconf.png';
+import logoAinativeconf from './assets/techweek/conf-logos/ainativeconf.svg';
+import logoTechleadconf from './assets/techweek/conf-logos/techleadconf.svg';
+import logoCtoconf from './assets/techweek/conf-logos/ctoconf.svg';
+import logoPodlodkaCrew from './assets/techweek/conf-logos/podlodka-crew.svg';
+import logoTeamleadconf from './assets/techweek/conf-logos/teamleadconf.svg';
+import logoAaaconf from './assets/techweek/conf-logos/aaaconf.svg';
+import logoPyhconf from './assets/techweek/conf-logos/pyhconf.svg';
+import kordonMark from './assets/techweek/products/kordon-mark.svg';
+import artelMark from './assets/techweek/products/artel-mark.svg';
+import talentmindLogo from './assets/techweek/products/talentmind.svg';
 
 // Register the local font once, including after hot reloads.
 const FONT_STYLE_ID = 'osd-font-corporate-eval';
@@ -17,17 +32,26 @@ if (typeof document !== 'undefined') {
     style.id = FONT_STYLE_ID;
     document.head.appendChild(style);
   }
-  style.textContent = `@font-face { font-family: 'Eval Montserrat'; src: url('${montserrat}') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }`;
+  style.textContent = `
+@font-face { font-family: 'Montserrat'; src: url('${montserrat}') format('truetype'); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'SB Sans Display'; src: url('${sbSansRegular}') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'SB Sans Display'; src: url('${sbSansMedium}') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'SB Sans Display'; src: url('${sbSansBold}') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+`;
 }
 
 export const design: DesignSystem = {
   palette: { bg: '#ffffff', text: '#000000', accent: '#00b0ff' },
-  fonts: { display: '"Eval Montserrat", Arial, sans-serif', body: '"Eval Montserrat", Arial, sans-serif' },
-  typeScale: { hero: 128, body: 48 },
+  fonts: { display: '"Montserrat", sans-serif', body: '"SB Sans Display", sans-serif' },
+  typeScale: { hero: 96, body: 48 },
   radius: 0,
 };
 
 const styles = `
+.eval-page, .eval-page * { font-family: var(--osd-font-body); }
+.eval-page :is(h1, h2, h3, h4, h5, h6),
+.eval-page :is(h1, h2, h3, h4, h5, h6) *,
+.eval-page .intro-product-name, .eval-page .intro-product-name * { font-family: var(--osd-font-display); }
 .eval-page {
   width: 100%; height: 100%; box-sizing: border-box; position: relative;
   padding: 64px 166px 80px 64px;
@@ -52,9 +76,9 @@ const styles = `
 .eval-page li::marker { color: var(--highlight); }
 .eval-page .spaced li { margin-bottom: 28px; }
 .eval-page .formula { font-size: 72px; line-height: 1.2; font-weight: 700; color: var(--highlight); margin: 48px 0 40px; }
-.eval-page .eyebrow { font-size: 36px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; margin-bottom: 72px; }
+.eval-page .eyebrow { color: var(--muted); font-size: 36px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; margin-bottom: 72px; }
 .eval-page.cover, .eval-page.divider, .eval-page.closing { background: #000; color: #fff; --highlight: #00b0ff; --muted: #d5d5d5; }
-.eval-page.cover h2 { font-size: var(--osd-size-hero); line-height: 1.04; letter-spacing: -3px; margin-bottom: 48px; max-width: 1300px; }
+.eval-page.cover h2 { font-size: var(--osd-size-hero); line-height: 1.1; letter-spacing: -2.6px; margin-bottom: 48px; max-width: 1300px; }
 .eval-page.cover .subtitle { font-size: 56px; max-width: 1150px; line-height: 1.3; }
 .eval-page.cover .speaker { margin-top: 100px; font-size: 48px; line-height: 1.35; }
 .eval-page.cover .speaker strong { display: block; font-weight: 700; }
@@ -82,11 +106,30 @@ const styles = `
 .eval-page.closing .closing-speaker strong { font-weight: 700; }
 .eval-page.closing .qr-link { position: absolute; display: block; color: white; text-decoration: none; }
 .eval-page.closing .qr-link img { display: block; width: 100%; height: 100%; }
-.eval-page.closing .telegram-qr { left: 64px; top: 532px; width: 380px; height: 442.343px; }
+.eval-page.closing .telegram-qr { left: 64px; top: 462px; width: 440px; height: 512.186px; }
 .eval-page.closing .thanks-qr { left: 1340px; top: 64px; width: 480px; height: 480px; }
-.eval-page.closing .telegram-label { position: absolute; left: 492px; top: 700px; font-size: 48px; line-height: 1.45; }
+.eval-page.closing .telegram-label { position: absolute; left: 552px; top: 700px; font-size: 48px; line-height: 1.45; }
 .eval-page.closing .thanks-label { position: absolute; left: 1260px; top: 576px; width: 640px; text-align: center; font-size: 48px; font-weight: 700; }
 .eval-page.closing .qr-label-accent { color: #00b0ff; }
+.eval-page .intro-bio-list { font-size: 48px; line-height: 1.35; }
+.eval-page[data-source-id="about"] h2 { margin-bottom: 32px; }
+.eval-page .intro-bio-list > li { margin-bottom: 12px; }
+.eval-page .intro-bio-list > li:last-child { margin-bottom: 0; }
+.eval-page .intro-bio-list .intro-details { margin-top: 12px; }
+.eval-page .intro-details li { margin-bottom: 12px; }
+.eval-page .intro-details li:last-child { margin-bottom: 0; }
+.eval-page .intro-conf-logos { display: grid; grid-template-columns: repeat(8, 1fr); align-items: center; gap: 24px; margin: 16px 0 8px; }
+.eval-page .intro-conf-logos img { width: 100%; height: 48px; object-fit: contain; filter: grayscale(1); }
+.eval-page .intro-highlight { color: var(--highlight); }
+.eval-page .intro-clients-image { position: absolute !important; left: 64px; top: 120px; width: 1690px; height: 950.625px; }
+.eval-page .intro-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.eval-page .intro-product { border: 2px solid var(--line); padding: 32px; min-height: 650px; }
+.eval-page .intro-product-logo { height: 120px; display: flex; align-items: center; gap: 18px; }
+.eval-page .intro-product-mark { width: 80px; height: 80px; flex: none; }
+.eval-page .intro-product-name { font-size: 56px; font-weight: 700; letter-spacing: -1px; white-space: nowrap; }
+.eval-page .intro-product-ai { color: #b38326; }
+.eval-page .intro-talentmind { width: 320px; height: 102.4px; object-fit: contain; }
+.eval-page .intro-product p { font-size: 48px; line-height: 1.4; margin: 40px 0 0; }
 `;
 
 function Slide({ children, variant = '', sourceId }: { children: ReactNode; variant?: string; sourceId: string }) {
@@ -104,9 +147,77 @@ function Slide({ children, variant = '', sourceId }: { children: ReactNode; vari
 const Cover: Page = () => (
   <Slide sourceId="cover" variant="cover">
     <p className="eyebrow">Кодовые агенты в разработке</p>
-    <h2>Корпоративный<br />эвал</h2>
-    <p className="subtitle">Зачем он нужен и с чего начать</p>
+    <h2>Хватит измерять<br />harness на глаз:<br />внедряем evals<br />и метрики</h2>
     <p className="speaker"><strong>Иван Поддубный</strong>CTO Вебпрактик</p>
+  </Slide>
+);
+
+const CONFERENCE_LOGOS = [
+  { src: logoAgenticdevconf, alt: 'AgenticDevConf' },
+  { src: logoAinativeconf, alt: 'AI Native Conf' },
+  { src: logoTechleadconf, alt: 'TechLead Conf' },
+  { src: logoCtoconf, alt: 'CTO Conf' },
+  { src: logoPodlodkaCrew, alt: 'Podlodka Crew' },
+  { src: logoTeamleadconf, alt: 'TeamLead Conf' },
+  { src: logoAaaconf, alt: 'AAA Conf' },
+  { src: logoPyhconf, alt: 'ПыхКонф' },
+];
+
+const About: Page = () => (
+  <Slide sourceId="about">
+    <h2>Кто я</h2>
+    <ul className="intro-bio-list">
+      <li>15+ лет в IT: fullstack → тимлид → CTO</li>
+      <li>CTO в Вебпрактик, 150+ человек</li>
+      <li>Программный комитет конференций:
+        <div className="intro-conf-logos">
+          {CONFERENCE_LOGOS.map(logo => <img key={logo.alt} src={logo.src} alt={logo.alt} />)}
+        </div>
+      </li>
+      <li>Помогаю в качестве организатора некоторым ростовским ИТ сообществам</li>
+      <li>1,5 года трансформирую SDLC-процессы:
+        <ul className="intro-details">
+          <li>100% adoption среди разработчиков ещё в 2025</li>
+          <li><strong>Масштабирую</strong> сквозной SDD-процесс на все команды</li>
+          <li><strong>Начинаю</strong> перестраивать процессы на сквозных инженеров</li>
+        </ul>
+      </li>
+    </ul>
+  </Slide>
+);
+
+const Clients: Page = () => (
+  <Slide sourceId="clients">
+    <img className="intro-clients-image" src={clientsImg} alt="Логотипы клиентов Вебпрактик" />
+    <h2>Вебпрактик — <span className="intro-highlight">веб-интегратор</span> для корпораций</h2>
+  </Slide>
+);
+
+const Products: Page = () => (
+  <Slide sourceId="products">
+    <h2>Продуктовое направление</h2>
+    <div className="intro-products">
+      <div className="intro-product">
+        <div className="intro-product-logo">
+          <img className="intro-product-mark" src={kordonMark} alt="" />
+          <span className="intro-product-name">Кордон <span className="intro-product-ai">AI</span></span>
+        </div>
+        <p>ИИ-шлюз в контуре компании: защита персданных и контроль расходов на модели</p>
+      </div>
+      <div className="intro-product">
+        <div className="intro-product-logo">
+          <img className="intro-product-mark" src={artelMark} alt="" />
+          <span className="intro-product-name">Артель <span className="intro-product-ai">AI</span></span>
+        </div>
+        <p>Сотрудники и ИИ-агенты ведут процессы компании на одной доске</p>
+      </div>
+      <div className="intro-product">
+        <div className="intro-product-logo">
+          <img className="intro-talentmind" src={talentmindLogo} alt="TalentMind" />
+        </div>
+        <p>ИИ-оценка soft skills и совместимости кандидатов по записям интервью</p>
+      </div>
+    </div>
   </Slide>
 );
 
@@ -302,7 +413,7 @@ const Closing: Page = () => (
     <a className="qr-link telegram-qr" href="https://t.me/techlead_stream" target="_blank" rel="noreferrer" aria-label="Telegram-канал techlead_stream">
       <img src={qrTelegram} alt="QR-код Telegram-канала techlead_stream" />
     </a>
-    <p className="telegram-label">Мой Telegram<br /><strong className="qr-label-accent">@techlead_stream</strong></p>
+    <p className="telegram-label">Мой Telegram-канал<br /><strong className="qr-label-accent">@techlead_stream</strong></p>
     <a className="qr-link thanks-qr" href="https://t.me/tlconf_bot?start=vote11230516" target="_blank" rel="noreferrer" aria-label="Сказать спасибо за доклад">
       <img src={qrThanks} alt="QR-код с красным сердечком: сказать спасибо за доклад" />
     </a>
@@ -311,12 +422,15 @@ const Closing: Page = () => (
 );
 
 export const meta: SlideMeta = {
-  title: 'Корпоративный эвал: зачем он нужен и с чего начать',
+  title: 'Хватит измерять harness на глаз: внедряем evals и метрики',
   createdAt: '2026-12-01T14:34:53.989Z',
 };
 
 export const notes: (string | undefined)[] = [
   "Рамка доклада: оцениваем кодового агента вместе с его харнесом. Не обсуждаем оценку качества AI-функции внутри продукта. Главные цели из заметки Eval: понять пользу и границы применимости своего eval и получить понятную тропу для старта.",
+  "Представиться: Иван Поддубный, 15+ лет в IT, путь от fullstack через тимлида до CTO Вебпрактик. В компании 150+ человек. Рассказать об участии в программных комитетах и ростовских ИТ-сообществах. Последние 1,5 года трансформирую SDLC: 100% adoption среди разработчиков ещё в 2025, масштабирую сквозной SDD и начинаю переход к сквозным инженерам. Содержание перенесено из презентации TechWeek.",
+  "Вебпрактик — веб-интегратор для корпораций. Показать клиентов на слайде. Слайд и логотипы перенесены из презентации TechWeek.",
+  "Коротко представить продуктовые направления: Кордон AI — ИИ-шлюз в контуре компании, Артель AI — сотрудники и агенты на одной доске, TalentMind — оценка soft skills и совместимости по интервью. Формулировки и логотипы перенесены из презентации TechWeek.",
   "Предлагаемая вводная ситуация, а не реальный кейс компании. Решения о внедрении нужны уже сейчас: какую конфигурацию выбрать, какие задачи доверять, когда подключать человека. Демонстрация показывает один удачный случай, а для решения нужен повторяемый способ проверки.",
   "Это рамка из исходной заметки. Публичная оценка помогает выбирать кандидатов. Корпоративная добавляет наши повторяющиеся ограничения и практики. Проектная углубляется в особенности одной системы. Уровни дополняют друг друга.",
   "Под харнесом понимаем оболочку работы агента: как он получает задачу, вызывает инструменты, читает контекст и завершает работу. Проверяем целую рабочую конфигурацию. Для сравнения меняем выбранный фактор и фиксируем остальные. Это развитие исходной рамки заметки об eval кодового харнеса.",
@@ -339,6 +453,9 @@ export const notes: (string | undefined)[] = [
 
 export default [
   Cover,
+  About,
+  Clients,
+  Products,
   Decision,
   ThreeLevels,
   Unit,

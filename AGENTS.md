@@ -1,6 +1,7 @@
 # Corporate eval on open-slide
 
-- Presentation: `slides/corporate-eval/index.tsx`, 19 pages on a 1920×1080 canvas.
+- Presentation: `slides/corporate-eval/index.tsx`, 22 pages on a 1920×1080 canvas.
+- Work locally. Do not push or deploy unless the user explicitly asks.
 - Read `.agents/skills/slide-authoring/SKILL.md` before editing pages.
 - Preserve the Russian text, page order, and index-aligned `notes` export unless the user asks to change them.
 - Scope styles to `.eval-page`; use the exported design tokens for palette and fonts.
