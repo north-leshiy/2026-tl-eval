@@ -42,9 +42,9 @@ if (typeof document !== 'undefined') {
 
 export const design: DesignSystem = {
   palette: { bg: '#ffffff', text: '#000000', accent: '#00b0ff' },
-  fonts: { display: '"Montserrat", sans-serif', body: '"SB Sans Display", sans-serif' },
+  fonts: { display: '"SB Sans Display", sans-serif', body: '"SB Sans Display", sans-serif' },
   typeScale: { hero: 96, body: 48 },
-  radius: 0,
+  radius: 20,
 };
 
 const styles = `
@@ -54,7 +54,7 @@ const styles = `
 .eval-page .intro-product-name, .eval-page .intro-product-name * { font-family: var(--osd-font-display); }
 .eval-page {
   width: 100%; height: 100%; box-sizing: border-box; position: relative;
-  padding: 64px 166px 80px 64px;
+  padding: 30px 166px 80px 64px;
   font-family: var(--osd-font-body); font-size: var(--osd-size-body); line-height: 1.4;
   background: var(--osd-bg); color: var(--osd-text);
   --muted: #656565; --line: #d5d5d5; --highlight: #0079ad;
@@ -77,7 +77,7 @@ const styles = `
 .eval-page .spaced li { margin-bottom: 28px; }
 .eval-page .formula { font-size: 72px; line-height: 1.2; font-weight: 700; color: var(--highlight); margin: 48px 0 40px; }
 .eval-page .eyebrow { color: var(--muted); font-size: 36px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; margin-bottom: 72px; }
-.eval-page.cover, .eval-page.divider, .eval-page.closing { background: #000; color: #fff; --highlight: #00b0ff; --muted: #d5d5d5; }
+.eval-page.cover, .eval-page.divider, .eval-page.closing { padding-top: 64px; background: #000; color: #fff; --highlight: #00b0ff; --muted: #d5d5d5; }
 .eval-page.cover h2 { font-size: var(--osd-size-hero); line-height: 1.1; letter-spacing: -2.6px; margin-bottom: 48px; max-width: 1300px; }
 .eval-page.cover .subtitle { font-size: 56px; max-width: 1150px; line-height: 1.3; }
 .eval-page.cover .speaker { margin-top: 100px; font-size: 48px; line-height: 1.35; }
@@ -123,13 +123,73 @@ const styles = `
 .eval-page .intro-highlight { color: var(--highlight); }
 .eval-page .intro-clients-image { position: absolute !important; left: 64px; top: 120px; width: 1690px; height: 950.625px; }
 .eval-page .intro-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.eval-page .intro-product { border: 2px solid var(--line); padding: 32px; min-height: 650px; }
+.eval-page .intro-product { border: 2px solid var(--line); border-radius: var(--osd-radius); padding: 32px; min-height: 650px; }
 .eval-page .intro-product-logo { height: 120px; display: flex; align-items: center; gap: 18px; }
 .eval-page .intro-product-mark { width: 80px; height: 80px; flex: none; }
 .eval-page .intro-product-name { font-size: 56px; font-weight: 700; letter-spacing: -1px; white-space: nowrap; }
 .eval-page .intro-product-ai { color: #b38326; }
 .eval-page .intro-talentmind { width: 320px; height: 102.4px; object-fit: contain; }
 .eval-page .intro-product p { font-size: 48px; line-height: 1.4; margin: 40px 0 0; }
+.eval-page .scope-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.eval-page .scope-card { border: 2px solid #d5d5d5; border-radius: var(--osd-radius); padding: 32px 36px; background: #f5f5f5; }
+.eval-page .scope-card.scope-in { border-color: #00b0ff; background: #effaff; }
+.eval-page .scope-label { font-size: 36px; font-weight: 700; color: #777; margin: 0 0 16px; }
+.eval-page .scope-in .scope-label { color: var(--highlight); }
+.eval-page .scope-card h3 { font-size: 60px; line-height: 1.15; font-weight: 700; margin: 0 0 24px; }
+.eval-page .scope-node { border: 1px solid #c5c5c5; border-radius: calc(var(--osd-radius) / 2); background: #fff; padding: 8px; text-align: center; font-size: 44px; line-height: 1.2; }
+.eval-page .scope-agent { font-weight: 700; }
+.eval-page .scope-in .scope-agent { color: var(--highlight); border-color: #00b0ff; }
+.eval-page .scope-arrow { height: 32px; font-size: 40px; line-height: 32px; text-align: center; color: #777; }
+.eval-page .audience-question { display: grid; grid-template-columns: 100px 1fr; gap: 48px; padding: 48px 0; border-top: 2px solid #d5d5d5; }
+.eval-page .question-number { font-size: 48px; color: var(--highlight); font-weight: 700; padding-top: 12px; }
+.eval-page .audience-question p { font-size: 64px; line-height: 1.3; margin: 0; }
+.eval-page .agenda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 160px; }
+.eval-page .agenda-part { border-left: 8px solid #00b0ff; padding: 20px 48px 40px; }
+.eval-page .agenda-part > span { color: var(--highlight); font-size: 48px; }
+.eval-page .agenda-part h3 { font-size: 128px; line-height: 1.1; font-weight: 700; margin: 32px 0 0; }
+.eval-page .harness-nesting { position: relative; width: 1690px; height: 710px; margin-top: 40px; }
+.eval-page .harness-layer { position: absolute; border: 3px solid #00b0ff; border-radius: var(--osd-radius); padding: 24px 32px; box-sizing: border-box; }
+.eval-page .harness-layer h3 { font-size: 52px; line-height: 1.15; font-weight: 700; margin: 0 0 8px; }
+.eval-page .harness-layer p { font-size: 44px; line-height: 1.25; margin: 0; }
+.eval-page .layer-corporate { inset: 0; background: #e8f7ff; }
+.eval-page .layer-soft { left: 70px; top: 150px; width: 1550px; height: 510px; background: #f0fbff; }
+.eval-page .layer-hard { left: 140px; top: 300px; width: 1410px; height: 310px; background: #f8fdff; }
+.eval-page .layer-llm { left: 210px; top: 450px; width: 1270px; height: 110px; background: #fff; display: flex; align-items: center; gap: 72px; }
+.eval-page .layer-llm h3 { margin: 0; }
+.eval-page[data-source-id="strategic-asset"] h2, .eval-page[data-source-id="strategic-asset-more"] h2,
+.eval-page[data-source-id="asset-classification"] h2, .eval-page[data-source-id="expertise-loop"] h2 { margin-bottom: 32px; }
+.eval-page .strategy-table { table-layout: fixed; line-height: 1.25; }
+.eval-page .strategy-table th, .eval-page .strategy-table td { padding: 8px 24px 8px 0; }
+.eval-page .strategy-table th:first-child { width: 500px; }
+.eval-page .strategy-table thead th { color: #656565; }
+.eval-page .asset-row { display: grid; grid-template-columns: 400px 660px 1fr; align-items: center; gap: 32px; border-top: 2px solid #d5d5d5; padding: 6px 0; font-size: 48px; line-height: 1.2; }
+.eval-page .asset-row > strong { font-weight: 700; }
+.eval-page .asset-status { color: #656565; }
+.eval-page .asset-owned { color: var(--highlight); }
+.eval-page .asset-assumption { font-size: 40px; line-height: 1.35; color: #656565; margin: 24px 0 0; }
+.eval-page .expertise-grid { display: grid; grid-template-columns: 730px 900px; gap: 60px; }
+.eval-page .knowledge-stage { border-left: 4px solid #00b0ff; padding-left: 24px; margin-bottom: 24px; }
+.eval-page .knowledge-stage > span { display: block; font-size: 32px; line-height: 1.2; font-weight: 700; color: var(--highlight); }
+.eval-page .knowledge-stage p { font-size: 48px; line-height: 1.3; margin: 8px 0 0; }
+.eval-page .expertise-cycle { position: relative; width: 900px; height: 620px; }
+.eval-page .expertise-cycle svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.eval-page .expertise-cycle svg > path { fill: none; stroke: #727272; stroke-width: 4; stroke-linejoin: round; marker-end: url(#expertise-arrow); }
+.eval-page .cycle-box { position: absolute; display: flex; justify-content: center; align-items: center; text-align: center; border: 3px solid #00b0ff; background: #effaff; font-size: 44px; line-height: 1.2; border-radius: var(--osd-radius); }
+.eval-page .cycle-expertise { left: 225px; top: 0; width: 450px; height: 112px; }
+.eval-page .cycle-improve { left: 630px; top: 240px; width: 270px; height: 144px; }
+.eval-page .cycle-eval { left: 225px; top: 508px; width: 450px; height: 112px; }
+.eval-page .cycle-weakness { left: 0; top: 240px; width: 270px; height: 144px; }
+.eval-page .cycle-box > span { width: 100%; }
+.eval-page .cycle-center { position: absolute; left: 275px; top: 250px; width: 350px; text-align: center; font-size: 44px; line-height: 1.3; color: var(--highlight); }
+.eval-page .change-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.eval-page .change-inputs > div { height: 144px; border: 2px solid #d5d5d5; border-radius: var(--osd-radius); padding: 16px 24px; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 48px; line-height: 1.2; }
+.eval-page .change-connector { height: 80px; text-align: center; font-size: 64px; line-height: 80px; color: var(--highlight); }
+.eval-page .change-outputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.eval-page .change-outputs > div { background: #effaff; border-top: 6px solid #00b0ff; border-radius: var(--osd-radius); padding: 24px; min-height: 240px; text-align: center; }
+.eval-page.closing .thanks-qr img { border-radius: calc(var(--osd-radius) / 2); }
+.eval-page .change-outputs h3 { font-size: 64px; line-height: 1.1; font-weight: 700; margin: 0 0 12px; }
+.eval-page .change-outputs p { font-size: 48px; line-height: 1.25; margin: 0; }
+
 `;
 
 function Slide({ children, variant = '', sourceId }: { children: ReactNode; variant?: string; sourceId: string }) {
@@ -221,70 +281,166 @@ const Products: Page = () => (
   </Slide>
 );
 
-const Decision: Page = () => (
-  <Slide sourceId="decision">
-    <h2>Агент обновился.<br />Можно давать ему больше задач?</h2>
-    <p className="lead">На демо всё получилось.<br />В рейтинге новая модель выше.</p>
-    <p className="takeaway">Что из этого говорит о работе<br />с нашей кодовой базой?</p>
+const Disclaimer: Page = () => (
+  <Slide sourceId="disclaimer">
+    <h2>О каком eval говорим</h2>
+    <div className="scope-grid">
+      <div className="scope-card scope-out">
+        <p className="scope-label">НЕ ОБСУЖДАЕМ</p>
+        <h3>Eval продуктовых<br />агентов</h3>
+        <div className="scope-node">Запрос пользователя</div>
+        <div className="scope-arrow" aria-hidden="true">↓</div>
+        <div className="scope-node scope-agent">Агент в продукте</div>
+        <div className="scope-arrow" aria-hidden="true">↓</div>
+        <div className="scope-node">Ответ пользователю</div>
+      </div>
+      <div className="scope-card scope-in">
+        <p className="scope-label">ОБСУЖДАЕМ</p>
+        <h3>Eval кодинговых<br />агентов</h3>
+        <div className="scope-node">Задача разработки</div>
+        <div className="scope-arrow" aria-hidden="true">↓</div>
+        <div className="scope-node scope-agent">Кодинговый агент + harness</div>
+        <div className="scope-arrow" aria-hidden="true">↓</div>
+        <div className="scope-node">Изменения в коде</div>
+      </div>
+    </div>
   </Slide>
 );
 
-const ThreeLevels: Page = () => (
-  <Slide sourceId="three-levels">
-    <h2>Три уровня оценки</h2>
-    <dl className="levels">
-    <div><dt>Публичный бенчмарк</dt><dd>Насколько хорошо AI умеет программировать?</dd></div>
-    <div><dt>Корпоративный eval</dt><dd>Насколько хорошо он работает<br />в условиях нашей компании?</dd></div>
-    <div><dt>Проектный eval</dt><dd>Насколько хорошо он работает<br />с конкретной системой?</dd></div>
-    </dl>
+const Audience: Page = () => (
+  <Slide sourceId="audience">
+    <h2>У кого уже есть eval?</h2>
+    <div className="audience-question">
+      <span className="question-number">01</span>
+      <p>У кого есть в компании eval для харнеса кодинговых агентов?</p>
+    </div>
+    <div className="audience-question">
+      <span className="question-number">02</span>
+      <p>Кто писал eval для скиллов?</p>
+    </div>
   </Slide>
 );
 
-const Unit: Page = () => (
-  <Slide sourceId="unit">
-    <h2>Что именно проверяем</h2>
-    <p className="formula">Модель + харнес + окружение</p>
-    <p>Промпты, инструменты и доступный контекст.<br />Инструкции репозитория и навыки.<br />Тесты, зависимости и бюджет выполнения.</p>
-    <p className="takeaway">Одна модель в разных условиях<br />может давать разные результаты</p>
+const Agenda: Page = () => (
+  <Slide sourceId="agenda">
+    <h2>Структура</h2>
+    <div className="agenda-grid">
+      <div className="agenda-part"><span>01</span><h3>Зачем</h3></div>
+      <div className="agenda-part"><span>02</span><h3>Как</h3></div>
+    </div>
   </Slide>
 );
 
-const Why: Page = () => (
-  <Slide sourceId="why">
-    <h2>За каким решением идём в eval</h2>
-    <ul className="spaced">
-    <li>Какой агент подходит нашим задачам?</li>
-    <li>Помогли новые инструкции и инструменты?</li>
-    <li>Какие задачи уже можно делегировать?</li>
-    <li>Где человек всё ещё тратит много времени?</li>
-    </ul>
+const WhySection: Page = () => (
+  <Slide sourceId="why-section" variant="divider">
+    <h2>Зачем нужен<br />корпоративный<br />eval / benchmark</h2>
   </Slide>
 );
 
-const Transfer: Page = () => (
-  <Slide sourceId="transfer">
-    <h2>Что рейтинг не знает о нас</h2>
-    <p className="lead">Legacy, внутренние библиотеки,<br />правила ревью, неявные требования.</p>
-    <p>Агент может пройти тесты и оставить код,<br />который команда долго доводит до мержа.</p>
-    <p className="takeaway">Свой eval проверяет этот разрыв</p>
+const HarnessLayers: Page = () => (
+  <Slide sourceId="harness-layers">
+    <h2>Что такое harness</h2>
+    <div className="harness-nesting" role="img" aria-label="Вложенные уровни: корпоративный harness, soft harness, hard harness, LLM">
+      <div className="harness-layer layer-corporate">
+        <h3>Corporate harness</h3>
+        <p>Soft harness и инженерная среда компании</p>
+      </div>
+      <div className="harness-layer layer-soft">
+        <h3>Soft harness</h3>
+        <p>Skills, инструкции, workflows, MCP</p>
+      </div>
+      <div className="harness-layer layer-hard">
+        <h3>Hard harness</h3>
+        <p>Агентный движок: Codex, Claude Code, OpenCode</p>
+      </div>
+      <div className="harness-layer layer-llm"><h3>LLM</h3><p>GPT, Claude, Gemini</p></div>
+    </div>
   </Slide>
 );
 
-const Who: Page = () => (
-  <Slide sourceId="who">
-    <h2>Где свой eval полезнее</h2>
-    <table className="audience-table">
-    <thead><tr><th>Контекст</th><th>С чего начать</th></tr></thead>
-    <tbody>
-    <tr><td>Короткий типовой проект</td><td>Общие наборы и выборочные проверки</td></tr>
-    <tr><td>Крупный долгосрочный проект</td><td>Свой набор повторяющихся задач</td></tr>
-    <tr><td>Legacy или уникальный стек</td><td>Проверки особенностей системы</td></tr>
-    <tr><td>Критичная бизнес-система</td><td>Проверки существенных рисков</td></tr>
-    <tr><td>Тиражируемый продукт</td><td>Регулярные прогоны перед обновлением</td></tr>
-    </tbody>
+const StrategicAsset: Page = () => (
+  <Slide sourceId="strategic-asset">
+    <h2>Harness становится<br />стратегическим активом компании</h2>
+    <table className="strategy-table">
+      <thead><tr><th>Фактор</th><th>Стратегическое значение</th></tr></thead>
+      <tbody>
+        <tr><th>Независимость от моделей</th><td>Возможность менять LLM без потери накопленных инженерных компетенций</td></tr>
+        <tr><th>Накопление знаний</th><td>Формализация корпоративных практик в инструкциях, skills, инструментах и проверках</td></tr>
+        <tr><th>Масштабируемость</th><td>Улучшение харнеса повышает эффективность множества разработчиков и агентов одновременно</td></tr>
+        <tr><th>Конкурентное преимущество</th><td>Компании с одинаковыми моделями могут получать принципиально разные результаты</td></tr>
+      </tbody>
     </table>
   </Slide>
 );
+
+const StrategicAssetMore: Page = () => (
+  <Slide sourceId="strategic-asset-more">
+    <h2>Harness становится<br />стратегическим активом компании</h2>
+    <table className="strategy-table">
+      <thead><tr><th>Фактор</th><th>Стратегическое значение</th></tr></thead>
+      <tbody>
+        <tr><th>Управляемость</th><td>Возможность контролировать качество, безопасность и стоимость агентной разработки</td></tr>
+        <tr><th>Преемственность</th><td>Инженерные компетенции остаются в компании при смене сотрудников и AI-вендоров</td></tr>
+        <tr><th>Непрерывное улучшение</th><td>Возможность системно оптимизировать процесс разработки через eval</td></tr>
+      </tbody>
+    </table>
+  </Slide>
+);
+
+const AssetClassification: Page = () => (
+  <Slide sourceId="asset-classification">
+    <h2>Что именно является<br />стратегическим активом</h2>
+    <div className="asset-classification-table">
+      <div className="asset-row"><strong>LLM</strong><span>GPT, Claude, Gemini</span><span className="asset-status">Внешний ресурс</span></div>
+      <div className="asset-row"><strong>Hard Harness</strong><span>Codex, Claude Code, OpenCode</span><span className="asset-status">Заменяемая технология</span></div>
+      <div className="asset-row"><strong>Soft Harness</strong><span>Skills, инструкции, workflows, MCP</span><strong className="asset-owned">Стратегический актив</strong></div>
+      <div className="asset-row"><strong>Инженерная среда</strong><span>Тесты, стенды, контракты, CI/CD</span><strong className="asset-owned">Стратегический актив</strong></div>
+      <div className="asset-row"><strong>Corporate Eval</strong><span>Задачи, верификаторы, метрики</span><strong className="asset-owned">Стратегический актив</strong></div>
+    </div>
+    <p className="asset-assumption">В этой классификации предполагается, что компания использует готовые модели и агентные движки, а не разрабатывает собственные.</p>
+  </Slide>
+);
+
+const ExpertiseLoop: Page = () => (
+  <Slide sourceId="expertise-loop">
+    <h2>Харнес как капитализация<br />инженерной экспертизы</h2>
+    <div className="expertise-grid">
+      <div className="expertise-story">
+        <div className="knowledge-stage"><span>Раньше</span><p>Экспертиза в головах сотрудников</p></div>
+        <div className="knowledge-stage"><span>Затем</span><p>Регламенты, документация и автоматизированные проверки</p></div>
+        <div className="knowledge-stage"><span>Harness</span><p>Механизмы, которые исполняют и применяют агенты</p></div>
+      </div>
+      <div className="expertise-cycle" role="img" aria-label="Цикл: инженерная экспертиза, улучшение харнеса, корпоративный eval, выявление слабых мест. Результат — рост эффективности.">
+        <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+          <defs><marker id="expertise-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M2 2L10 6L2 10" fill="none" stroke="#727272" strokeWidth="2" /></marker></defs>
+          <path d="M750 56H850V218" /><path d="M850 384V564H770" /><path d="M250 564H150V406" /><path d="M150 240V56H230" />
+        </svg>
+        <div className="cycle-box cycle-expertise"><span>Инженерная<br />экспертиза</span></div>
+        <div className="cycle-box cycle-improve"><span>Улучшение<br />харнеса</span></div>
+        <div className="cycle-box cycle-eval"><span>Корпоративный Eval</span></div>
+        <div className="cycle-box cycle-weakness"><span>Выявление<br />слабых мест</span></div>
+        <div className="cycle-center">Рост<br /><strong>эффективности</strong></div>
+      </div>
+    </div>
+  </Slide>
+);
+
+const ConfigurationImpact: Page = () => (
+  <Slide sourceId="configuration-impact">
+    <h2>Любое изменение<br />может повлиять на результат</h2>
+    <div className="change-inputs">
+      <div>Модель</div><div>Промпт</div><div>Инструменты</div>
+      <div>Скиллы</div><div>Hard harness</div><div>Архитектура приложения</div>
+    </div>
+    <div className="change-connector" aria-hidden="true">↓</div>
+    <div className="change-outputs">
+      <div><h3>Качество</h3><p>Работы харнеса над задачами</p></div>
+      <div><h3>Стоимость</h3><p>Выполнения работы</p></div>
+      <div><h3>Скорость</h3><p>Выполнения работы</p></div>
+    </div>
+  </Slide>
+);
+
 
 const Practices: Page = () => (
   <Slide sourceId="practices" variant="divider">
@@ -431,12 +587,16 @@ export const notes: (string | undefined)[] = [
   "Представиться: Иван Поддубный, 15+ лет в IT, путь от fullstack через тимлида до CTO Вебпрактик. В компании 150+ человек. Рассказать об участии в программных комитетах и ростовских ИТ-сообществах. Последние 1,5 года трансформирую SDLC: 100% adoption среди разработчиков ещё в 2025, масштабирую сквозной SDD и начинаю переход к сквозным инженерам. Содержание перенесено из презентации TechWeek.",
   "Вебпрактик — веб-интегратор для корпораций. Показать клиентов на слайде. Слайд и логотипы перенесены из презентации TechWeek.",
   "Коротко представить продуктовые направления: Кордон AI — ИИ-шлюз в контуре компании, Артель AI — сотрудники и агенты на одной доске, TalentMind — оценка soft skills и совместимости по интервью. Формулировки и логотипы перенесены из презентации TechWeek.",
-  "Предлагаемая вводная ситуация, а не реальный кейс компании. Решения о внедрении нужны уже сейчас: какую конфигурацию выбрать, какие задачи доверять, когда подключать человека. Демонстрация показывает один удачный случай, а для решения нужен повторяемый способ проверки.",
-  "Это рамка из исходной заметки. Публичная оценка помогает выбирать кандидатов. Корпоративная добавляет наши повторяющиеся ограничения и практики. Проектная углубляется в особенности одной системы. Уровни дополняют друг друга.",
-  "Под харнесом понимаем оболочку работы агента: как он получает задачу, вызывает инструменты, читает контекст и завершает работу. Проверяем целую рабочую конфигурацию. Для сравнения меняем выбранный фактор и фиксируем остальные. Это развитие исходной рамки заметки об eval кодового харнеса.",
-  "Предлагаемые применения корпоративного eval. Сам по себе отчёт с баллами не цель. До сбора набора выбираем решение, которое хотим принять. Например, обновлять ли модель или оставлять ли новый навык в рабочем харнесе.",
-  "Это возможные ограничения переноса публичного результата на конкретную организацию, а не утверждение о каждом публичном бенчмарке. На наших задачах важно отдельно смотреть стоимость доведения результата до принятого изменения.",
-  "Сокращение таблицы из Eval. Проектный eval требует поддержки. Его ценность растёт там, где агент будет работать долго, ошибки дороги, а особенности системы плохо представлены в общих наборах. Это качественная рекомендация, а не расчёт окупаемости.",
+  "Сразу обозначить рамку: не говорим об eval продуктовых агентов. Разбираем eval для кодинговых агентов и их harness. Схемы иллюстрируют различие между задачей продуктового агента и изменением кода.",
+  "Попросить поднять руки тех, у кого в компании уже есть eval для харнеса кодинговых агентов. Затем спросить, кто писал eval для скиллов. Дать аудитории время ответить.",
+  "Две части доклада: зачем нужен корпоративный eval и как его строить.",
+  "Перейти к разделу «Зачем нужен корпоративный eval / benchmark».",
+  "Рабочая классификация для этого доклада. LLM находится внутри агентного движка — hard harness. Soft harness — skills, инструкции, workflows и MCP. Корпоративный harness дополняет их инженерной средой и практиками компании. Вложенность — наглядная схема уровней, а не утверждение об обязательной архитектуре любого продукта.",
+  "Четыре фактора из канвы автора: независимость от моделей, накопление знаний, масштабируемость и конкурентное преимущество. Возможность менять LLM сохраняет накопленные инженерные компетенции. Практики формализуются в инструкциях, skills, инструментах и проверках. Улучшение harness действует сразу на многих разработчиков и агентов. Одинаковые модели не гарантируют одинакового результата у разных компаний.",
+  "Продолжение таблицы автора: управляемость, преемственность и непрерывное улучшение. Контролируем качество, безопасность и стоимость. Компетенции остаются при смене людей и вендоров. Через eval системно оптимизируем разработку.",
+  "Содержание скриншота автора: https://w6p.ru/MWMzN2E.png. LLM — внешний ресурс, hard harness — заменяемая технология. Soft harness, инженерная среда и corporate eval — стратегические активы. В этой классификации предполагается, что компания использует готовые модели и агентные движки, а не разрабатывает собственные.",
+  "Содержание скриншота автора: https://w6p.ru/ZmI4N2Y.png. Раньше значительная часть инженерной экспертизы существовала в головах сотрудников. Затем компании начали переносить её в регламенты, документацию и автоматизированные проверки. Харнес позволяет сделать следующий шаг — превратить эту экспертизу в непосредственно исполняемые или применяемые агентами механизмы. При этом формируется цикл накопления инженерного капитала: инженерная экспертиза, улучшение харнеса, корпоративный eval, выявление слабых мест, новая инженерная экспертиза. В центре цикла — рост эффективности.",
+  "Изменение модели, промпта, инструментов, скиллов, hard harness и даже архитектуры приложения может изменить качество работы харнеса над задачами, стоимость и скорость выполнения работы. Направление изменений заранее не предполагаем: важно измерять каждый из трёх результатов.",
   "В заметке предложено строить рассказ на проблемах и способах их решения. Далее используем эту логику без обзора всех семейств бенчмарков. Названия и точные характеристики публичных наборов лучше разбирать отдельно с первоисточниками.",
   "Проблема из первого блока заметки: тест может требовать имя, которое агенту не сообщили. Для своего набора полезно разделить проверку поведения и проверку обязательного интерфейса. Если имя файла или класса действительно часть требования, агент должен иметь возможность это узнать. Иначе фиксируем дефект задачи, а не провал агента.",
   "В заметке этот раздел оставлен вопросом. Здесь предложен способ его раскрыть. Старая задача полезна как материал, но описание и среду часто приходится восстанавливать. Если ответ доступен агенту из истории или открытых источников, это ограничивает интерпретацию результата. Тест не должен отвергать другую корректную реализацию лишь за отличие от исторического патча.",
@@ -456,12 +616,16 @@ export default [
   About,
   Clients,
   Products,
-  Decision,
-  ThreeLevels,
-  Unit,
-  Why,
-  Transfer,
-  Who,
+  Disclaimer,
+  Audience,
+  Agenda,
+  WhySection,
+  HarnessLayers,
+  StrategicAsset,
+  StrategicAssetMore,
+  AssetClassification,
+  ExpertiseLoop,
+  ConfigurationImpact,
   Practices,
   Contract,
   History,
