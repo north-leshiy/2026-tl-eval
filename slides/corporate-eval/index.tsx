@@ -55,6 +55,8 @@ const styles = `
 .eval-page li::marker { color: var(--highlight); }
 .eval-page :is(ul, ol) > li + li { margin-top: 16px; }
 .eval-page .spaced > li + li { margin-top: 32px; }
+.eval-page[data-source-id="conclusions"] .spaced > li { text-wrap: balance; }
+.eval-page :is(.autonomy-points, .conclusions-list) > li:has(> [data-osd-step="pending"]) { visibility: hidden; }
 .eval-page .formula { font-size: 72px; line-height: 1.2; font-weight: 700; color: var(--highlight); margin: 48px 0 40px; }
 .eval-page .eyebrow { color: var(--muted); font-size: 36px; line-height: 1.4; font-weight: 500; text-transform: none; letter-spacing: 0; margin-bottom: 72px; }
 .eval-page.cover, .eval-page.divider, .eval-page.closing { padding-top: 64px; background: #000; color: #fff; --highlight: #00b0ff; --muted: #d5d5d5; }
@@ -114,10 +116,6 @@ const styles = `
 .eval-page .audience-question { display: grid; grid-template-columns: 100px 1fr; gap: 48px; padding: 48px 0; border-top: 2px solid #d5d5d5; }
 .eval-page .question-number { font-size: 48px; color: var(--highlight); font-weight: 700; padding-top: 12px; }
 .eval-page .audience-question p { font-size: 64px; line-height: 1.3; margin: 0; }
-.eval-page .agenda-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 160px; }
-.eval-page .agenda-part { border-left: 8px solid #00b0ff; padding: 20px 48px 40px; }
-.eval-page .agenda-part > span { color: var(--highlight); font-size: 48px; }
-.eval-page .agenda-part h3 { font-size: 128px; line-height: 1.1; font-weight: 700; margin: 32px 0 0; }
 .eval-page .harness-nesting { position: relative; width: 1690px; height: 792px; }
 .eval-page .harness-layer { position: absolute; border: 3px solid var(--osd-accent); border-radius: var(--osd-radius); padding: 28px var(--card-padding); box-sizing: border-box; }
 .eval-page .harness-layer h3 { font-size: 48px; line-height: 1.15; font-weight: 700; margin: 0 0 12px; }
@@ -134,6 +132,13 @@ const styles = `
 .eval-page .strategy-table :is(th, td) { padding-block: 16px; }
 .eval-page .strategy-table th:first-child { width: 520px; }
 .eval-page .strategy-table thead th { color: #656565; }
+.eval-page .verifier-options-table { font-size: 38px; line-height: 1.25; }
+.eval-page .verifier-options-table th[scope="rowgroup"] { padding: 8px 16px; font-size: 34px; background: color-mix(in srgb, var(--osd-accent) 8%, var(--osd-bg)); }
+.eval-page .verifier-options-table th[scope="row"] { color: inherit; font-weight: 400; }
+.eval-page .eval-report-example { margin-top: 56px; }
+.eval-page .eval-report-example h3 { margin: 0 0 24px; font-size: 44px; line-height: 1.2; font-weight: 700; }
+.eval-page .eval-report-example .harness-test-flow { margin: 0; }
+.eval-page .eval-economics-table th[scope="row"] { color: inherit; }
 .eval-page .asset-row { display: grid; grid-template-columns: 368px 720px 1fr; align-items: start; gap: var(--column-gap); border-top: 2px solid var(--line); padding: 16px 0; font-size: 44px; line-height: 1.3; }
 .eval-page .asset-row > strong { font-weight: 700; }
 .eval-page .asset-status { color: #656565; }
@@ -228,9 +233,63 @@ const styles = `
 .eval-page .eval-pyramid > strong { display: grid; place-items: center; min-height: 128px; box-sizing: border-box; margin: 0 auto; padding: 28px var(--card-padding); border: 2px solid var(--osd-accent); border-radius: var(--osd-radius); background: color-mix(in srgb, var(--osd-accent) 9%, var(--osd-bg)); color: var(--highlight); font-size: 44px; line-height: 1.25; text-align: center; }
 .eval-page .eval-pyramid > p { margin: 0; font-size: 42px; line-height: 1.3; }
 .eval-page .eval-authoring-note { color: var(--muted); font-size: 36px; margin: 0; }
-.eval-page .online-offline-table th:first-child { width: 340px; }
-.eval-page .harness-test-flow.online-eval-flow { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 24px; margin: 56px 0 40px; }
-.eval-page .online-eval-flow > p { min-height: 152px; padding: 28px 24px; font-size: 38px; }
+.eval-page[data-source-id="sdd-eval-metrics"] h2 { margin-bottom: 32px; }
+.eval-page .sdd-metrics-table { font-size: 34px; line-height: 1.16; }
+.eval-page .sdd-metrics-table :is(th, td) { padding-block: 11px; vertical-align: middle; }
+.eval-page .sdd-metrics-table th:first-child { width: 840px; }
+.eval-page .sdd-metrics-table :is(th, td):not(:first-child) { padding-inline: 0; text-align: center; }
+.eval-page .sdd-metrics-table th[scope="row"] { color: inherit; font-weight: 400; }
+.eval-page .sdd-metrics-table td { color: var(--highlight); font-weight: 700; }
+.eval-page .sdd-metrics-note { font-size: 32px; line-height: 1.25; margin: 24px 0 0; }
+.eval-page .sdd-metrics-note strong { color: var(--highlight); }
+.eval-page .online-metrics-table { font-size: 40px; line-height: 1.2; }
+.eval-page .online-metrics-table th:first-child { width: 610px; }
+.eval-page .online-metrics-table th[scope="row"] { color: inherit; }
+.eval-page .eval-history-context { font-size: 38px; line-height: 1.25; margin: 0 0 24px; }
+.eval-page .eval-history-table { font-size: 36px; line-height: 1.23; }
+.eval-page .eval-history-table th:first-child { width: 350px; }
+.eval-page .eval-history-table thead th:nth-child(2) { width: 650px; }
+.eval-page .eval-history-table :is(th, td) { vertical-align: middle; }
+.eval-page .eval-history-table th[scope="row"] { color: inherit; }
+.eval-page .eval-history-table .harbor-plugin { color: var(--highlight); font-weight: 700; }
+.eval-page .eval-history-next { color: var(--highlight); font-size: 38px; font-weight: 700; margin: 28px 0 0; }
+.eval-page .online-eval-cycle {
+  --node-height: 144px;
+  --node-gap: 52px;
+  width: 980px;
+  margin: 0 auto;
+}
+.eval-page .online-eval-cycle ol { display: grid; gap: var(--node-gap); list-style: none; padding: 0; }
+.eval-page .online-eval-cycle li {
+  position: relative; display: grid; place-content: center; gap: 6px;
+  height: var(--node-height); box-sizing: border-box; margin: 0; padding: 16px var(--card-padding);
+  border: 2px solid var(--line); border-radius: var(--osd-radius); text-align: center;
+  background: color-mix(in srgb, var(--osd-text) 2%, var(--osd-bg));
+}
+.eval-page .online-eval-cycle li.is-online {
+  border-color: var(--osd-accent);
+  background: color-mix(in srgb, var(--osd-accent) 9%, var(--osd-bg));
+}
+.eval-page .online-eval-cycle h3 { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; }
+.eval-page .online-eval-cycle p { margin: 0; font-size: 36px; line-height: 1.2; color: var(--muted); }
+.eval-page .online-eval-cycle li:not(:last-child)::before {
+  content: ''; position: absolute; top: calc(100% + 10px); left: calc(50% - 1.5px);
+  height: calc(var(--node-gap) - 20px); border-left: 3px solid var(--muted);
+}
+.eval-page .online-eval-cycle li:not(:last-child)::after {
+  content: ''; position: absolute; top: calc(100% + var(--node-gap) - 24px); left: calc(50% - 8px);
+  width: 13px; height: 13px; border: solid var(--muted); border-width: 0 3px 3px 0; transform: rotate(45deg);
+}
+.eval-page .online-eval-return {
+  position: absolute; left: -132px; width: 120px;
+  top: calc(var(--node-height) / 2); bottom: calc(var(--node-height) / 2);
+  border: 3px dashed var(--highlight); border-right: 0;
+  border-radius: var(--osd-radius) 0 0 var(--osd-radius);
+}
+.eval-page .online-eval-return::after {
+  content: ''; position: absolute; top: -9.5px; right: 2px; width: 13px; height: 13px;
+  border: solid var(--highlight); border-width: 3px 3px 0 0; transform: rotate(45deg);
+}
 .eval-page .benchmark-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px var(--column-gap); margin-top: 48px; padding-left: 32px; font-size: 42px; line-height: 1.35; }
 .eval-page .benchmark-list > li { margin: 0; }
 .eval-page .benchmark-list a { color: inherit; text-decoration: none; }
@@ -280,7 +339,7 @@ const About: Page = () => (
           {CONFERENCE_LOGOS.map(logo => <img key={logo.alt} src={logo.src} alt={logo.alt} />)}
         </div>
       </li>
-      <li>Помогаю в качестве организатора некоторым ростовским ИТ сообществам</li>
+      <li>Помогаю в качестве организатора некоторым ростовским ИТ-сообществам</li>
       <li>1,5 года трансформирую SDLC-процессы:
         <ul className="intro-details">
           <li>100% adoption среди разработчиков ещё в 2025</li>
@@ -308,7 +367,7 @@ const Products: Page = () => (
           <img className="intro-product-mark" src={kordonMark} alt="" />
           <span className="intro-product-name">Кордон <span className="intro-product-ai">AI</span></span>
         </div>
-        <p>ИИ-шлюз в контуре компании: защита персданных и контроль расходов на модели</p>
+        <p>ИИ-шлюз в контуре компании: защита персональных данных и контроль расходов на модели</p>
       </div>
       <div className="intro-product">
         <div className="intro-product-logo">
@@ -355,25 +414,31 @@ const Disclaimer: Page = () => (
 
 const Audience: Page = () => (
   <Slide sourceId="audience">
-    <h2>У кого уже есть eval?</h2>
-    <div className="audience-question">
-      <span className="question-number">01</span>
-      <p>У кого есть в компании eval для харнеса кодинговых агентов?</p>
-    </div>
-    <div className="audience-question">
-      <span className="question-number">02</span>
-      <p>Кто писал eval для скиллов?</p>
-    </div>
+    <h2 style={{ top: 12 }}>Вопросы к залу</h2>
+    <Steps>
+      <Step>
+        <div className="audience-question">
+          <span className="question-number">01</span>
+          <p>У кого есть в компании eval для харнеса кодинговых агентов?</p>
+        </div>
+      </Step>
+      <Step>
+        <div className="audience-question">
+          <span className="question-number">02</span>
+          <p>Кто писал eval для скиллов?</p>
+        </div>
+      </Step>
+    </Steps>
   </Slide>
 );
 
 const Agenda: Page = () => (
   <Slide sourceId="agenda">
-    <h2>Структура</h2>
-    <div className="agenda-grid">
-      <div className="agenda-part"><span>01</span><h3>Зачем</h3></div>
-      <div className="agenda-part"><span>02</span><h3>Как</h3></div>
-    </div>
+    <h2 style={{ top: 12 }}>О чём поговорим</h2>
+    <ul>
+      <li>Зачем команде корпоративный eval</li>
+      <li>Как построить свой eval</li>
+    </ul>
   </Slide>
 );
 
@@ -524,7 +589,11 @@ const EvalForAutonomy: Page = () => (
   <Slide sourceId="eval-for-autonomy">
     <h2 style={{ top: 12 }}>Автономность</h2>
     <ul className="autonomy-points" role="list">
-      <li className="lead">Кто уже идёт в автономность или думает об этом? <span aria-hidden="true">🙋</span></li>
+      <li className="lead">
+        <Steps>
+          <Step>Кто уже идёт в автономность или думает об этом? <span aria-hidden="true">🙋</span></Step>
+        </Steps>
+      </li>
       <li>
         <Steps>
           <Step>
@@ -640,7 +709,7 @@ const EvalAnatomy: Page = () => (
       <EvalPart
         title="Среда"
         question="Где агент работает?"
-        example="Код приложения с ошибкой и виртуальный принтер с двумя заданиями в очереди."
+        example="Версия приложения с ошибкой. В тестовой очереди два задания."
       />
       <EvalPart
         title="Верификаторы"
@@ -740,8 +809,7 @@ function TaskSourceTable({ compareEnvironment = false }: { compareEnvironment?: 
         <TaskSourceRow compareEnvironment={compareEnvironment} group="Ошибки агента" method="Из сбоев" benefit="Ловим повторы ошибок" limitation="Перекос к известным сбоям" snapshotLevel="conditional" environment="Если сбой есть только на старой версии" />
       </tbody>
       <tbody>
-        <TaskSourceRow compareEnvironment={compareEnvironment} group="Проектирование" rowSpan={2} method="Из спецификаций" benefit="Критерии из контракта" limitation="Нужна точная спецификация" snapshotLevel="conditional" environment="Переносим, пока действует контракт" />
-        <TaskSourceRow compareEnvironment={compareEnvironment} method="От экспертов" benefit="Выбираем навык" limitation="Много ручной подготовки" snapshotLevel="low" environment="Строим под текущую архитектуру" />
+        <TaskSourceRow compareEnvironment={compareEnvironment} group="Проектирование" method="От экспертов" benefit="Выбираем навык" limitation="Много ручной подготовки" snapshotLevel="low" environment="Строим под текущую архитектуру" />
       </tbody>
       <tbody>
         <TaskSourceRow compareEnvironment={compareEnvironment} group="Генерация" rowSpan={3} method="Синтетика" benefit="Быстро набрать задачи" limitation="Риск ошибочных условий" snapshotLevel="conditional" environment="Зависит от версии кода на входе" />
@@ -794,21 +862,14 @@ const TasksFromFailures: Page = () => (
   </Slide>
 );
 
-const TasksFromRequirements: Page = () => (
-  <Slide sourceId="tasks-from-requirements">
-    <h2 style={{ top: 12 }}>Из требований и экспертизы</h2>
-    <div className="eval-parts two-columns">
-      <EvalPart
-        title="Из спецификации"
-        question="Задачу задаёт контракт"
-        example="Реализовать отмену печати по OpenAPI. Сверяем ответ API и состояние очереди."
-      />
-      <EvalPart
-        title="От экспертов"
-        question="Задачу задаёт нужный навык"
-        example="Тимлид просит менять статусы внутри модуля очереди. Проверяем, что старые клиенты API работают как прежде."
-      />
-    </div>
+const TasksFromExperts: Page = () => (
+  <Slide sourceId="tasks-from-experts">
+    <h2 style={{ top: 12 }}>Задачи от экспертов</h2>
+    <dl className="compact eval-use-cases">
+      <div><dt>Навык</dt><dd>Соблюдать границы модулей.</dd></div>
+      <div><dt>Задание</dt><dd>Изменить логику статусов заданий печати.</dd></div>
+      <div><dt>Проверка</dt><dd>Правка внутри модуля, API сохраняет совместимость.</dd></div>
+    </dl>
   </Slide>
 );
 
@@ -923,7 +984,8 @@ const OurEvalTasks: Page = () => (
     <dl className="compact eval-use-cases">
       <div><dt>Что придумали</dt><dd>Объёмную фичу, которую оставили только для eval.</dd></div>
       <div><dt>На чём построили</dt><dd>На сущностях проекта и связях между ними.</dd></div>
-      <div><dt>Что это дало</dt><dd>На одной фиче проверяем и настраиваем харнес через серию связанных доработок.</dd></div>
+      <div><dt>Размер набора</dt><dd>Пока четыре задачи, связанные одной фичей.</dd></div>
+      <div><dt>Покрытие</dt><dd>Вместе они охватывают разные части проекта и проверяют разные аспекты реализации фичи.</dd></div>
     </dl>
   </Slide>
 );
@@ -947,18 +1009,14 @@ const EvalEnvironmentAnatomy: Page = () => (
   </Slide>
 );
 
-const EvalEnvironmentOptions: Page = () => (
-  <Slide sourceId="eval-environment-options">
-    <h2 style={{ top: 12 }}>Какая среда нужна задаче</h2>
-    <table className="strategy-table">
-      <thead><tr><th scope="col">Среда</th><th scope="col">Когда достаточно</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Рабочая копия</th><td>Агенту хватает кода, зависимостей и локальных тестов.</td></tr>
-        <tr><th scope="row">Сервисный стенд</th><td>Для задачи нужны база, очередь или внешнее API.</td></tr>
-        <tr><th scope="row">Сквозной стенд</th><td>Сценарий проходит через несколько систем или UI.</td></tr>
-      </tbody>
-    </table>
-    <p className="takeaway">Воспроизводим условия, от которых зависит решение задачи.</p>
+const EvalEnvironmentRecommendation: Page = () => (
+  <Slide sourceId="eval-environment-recommendation">
+    <h2 style={{ top: 12 }}>Начинаем с dev-стенда</h2>
+    <dl className="compact eval-use-cases">
+      <div><dt>Локальный прогон</dt><dd>Берём за основу dev-стенд проекта, где агент может сразу запустить тесты.</dd></div>
+      <div><dt>Моки</dt><dd>Мокаем максимум зависимостей. Поднимаем только те сервисы, которые проверяем.</dd></div>
+    </dl>
+    <p className="takeaway">Быстрая обратная связь даёт больше итераций за то же время.</p>
   </Slide>
 );
 
@@ -977,7 +1035,8 @@ const EvalEnvironmentSetup: Page = () => (
 
 const EvalEnvironmentMeasurement: Page = () => (
   <Slide sourceId="eval-environment-measurement">
-    <h2 style={{ top: 12 }}>Когда менять среду</h2>
+    <h2 style={{ top: 12 }}>Строгий подход к eval</h2>
+    <p>Для корректного сравнения заранее фиксируем условия.</p>
     <div className="eval-parts two-columns">
       <EvalPart
         title="Фиксируем среду"
@@ -990,7 +1049,7 @@ const EvalEnvironmentMeasurement: Page = () => (
         example="Ускоряем запуск тестов и смотрим, как изменились качество и время решения при той же модели и скиллах."
       />
     </div>
-    <p className="takeaway">Версионируем задачи, среду и проверки.</p>
+    <p className="takeaway">Меняем один фактор за раз.</p>
   </Slide>
 );
 
@@ -1002,7 +1061,25 @@ const EvalAdaptiveApproach: Page = () => (
       <div><dt>Если есть просадка</dt><dd>Сравниваем старый и новый скилл на одном коммите с одинаковыми задачами и проверками.</dd></div>
       <div><dt>Если причина неясна</dt><dd>Проверяем скилл отдельно. По очереди меняем инструкции или инструменты.</dd></div>
     </dl>
-    <p className="takeaway">Глубина проверки зависит от риска изменения.</p>
+  </Slide>
+);
+
+const EvalRegressionBaseline: Page = () => (
+  <Slide sourceId="eval-regression-baseline">
+    <h2 style={{ top: 12 }}>Регрессионный eval</h2>
+    <div className="eval-parts two-columns">
+      <EvalPart
+        title="Фиксированные задачи"
+        question="Один контрольный набор"
+        example="Сохраняем постановки, критерии приёмки и версии верификаторов."
+      />
+      <EvalPart
+        title="Фиксированная среда"
+        question="Один снимок проекта"
+        example="Фиксируем коммит, зависимости, тестовые данные и лимиты."
+      />
+    </div>
+    <p className="takeaway">Повторяем контрольный прогон после изменений харнеса.</p>
   </Slide>
 );
 
@@ -1060,6 +1137,8 @@ const OurEvalEnvironments: Page = () => (
     <dl className="compact eval-use-cases">
       <div><dt>Основа</dt><dd>Dev-стенд своего проекта для каждого набора eval.</dd></div>
       <div><dt>Зависимости</dt><dd>Мокаем максимум зависимостей. Реальными оставляем те, чью работу проверяем.</dd></div>
+      <div><dt>Раннер</dt><dd>Сначала пробовали DeepEval, затем выбрали Harbor.</dd></div>
+      <div><dt>Подход</dt><dd>Адаптивный. Первый прогон на актуальном коде.</dd></div>
       <div><dt>Зачем</dt><dd>Быстро прогоняем eval и проверяем именно то поведение, ради которого собрали задачу.</dd></div>
     </dl>
     <p className="takeaway" style={{ marginBottom: 16 }}>Код обновляем между экспериментами.</p>
@@ -1076,14 +1155,18 @@ const EvalVerifiersSection: Page = () => (
 const EvalVerifierOptions: Page = () => (
   <Slide sourceId="eval-verifier-options">
     <h2 style={{ top: 12 }}>Чем проверять результат</h2>
-    <table className="strategy-table">
-      <thead><tr><th scope="col">Проверка</th><th scope="col">Что ловит</th></tr></thead>
+    <table className="strategy-table verifier-options-table">
+      <thead><tr><th scope="col">Проверка</th><th scope="col">Что проверяет</th></tr></thead>
       <tbody>
+        <tr><th scope="rowgroup" colSpan={2}>Детерминированные</th></tr>
         <tr><th scope="row">Юнит-тесты</th><td>Ошибки в локальной логике.</td></tr>
         <tr><th scope="row">Интеграция и E2E</th><td>Сбои на стыках и в сквозных сценариях.</td></tr>
         <tr><th scope="row">Контрактные тесты</th><td>Нарушения соглашений между системами.</td></tr>
         <tr><th scope="row">Статический анализ</th><td>Нарушения формализованных правил в коде.</td></tr>
-        <tr><th scope="row">Нагрузочные тесты</th><td>Просадку производительности при заданной нагрузке.</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup" colSpan={2}>Недетерминированные</th></tr>
+        <tr><th scope="row">Нагрузочные тесты</th><td>Просадку производительности. Замер зависит от среды.</td></tr>
         <tr><th scope="row">Оценка моделью</th><td>Признаки качества, которые трудно выразить тестом.</td></tr>
         <tr><th scope="row">Ревью инженера</th><td>Спорные решения, где нужен контекст проекта.</td></tr>
       </tbody>
@@ -1151,6 +1234,42 @@ const OurEvalVerifiers: Page = () => (
   </Slide>
 );
 
+const EvalMetricsAndReports: Page = () => (
+  <Slide sourceId="eval-metrics-and-reports">
+    <h2 style={{ top: 12 }}>Свои метрики и отчёты</h2>
+    <p>Большую часть метрик определяем сами.<br />Команда решает, что считать успехом и как это проверить.</p>
+    <div className="eval-report-example">
+      <h3>Как мы сравнивали вёрстку</h3>
+      <div className="harness-test-flow">
+        <p>Одна задача<br />для всех моделей</p>
+        <span aria-hidden="true">→</span>
+        <p>Три модели</p>
+        <span aria-hidden="true">→</span>
+        <p>Три скриншота<br />рядом в отчёте</p>
+      </div>
+    </div>
+    <p className="takeaway">Подстраиваем отчёт под то, что сравниваем.</p>
+  </Slide>
+);
+
+const EvalEconomics: Page = () => (
+  <Slide sourceId="eval-economics">
+    <h2 style={{ top: 12 }}>Экономика эвалов</h2>
+    <p>В стоимость прогона входят работа агента, среда и проверка.</p>
+    <table className="strategy-table eval-economics-table">
+      <thead><tr><th scope="col">Метрика</th><th scope="col">Что измеряем</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Verification latency</th><td>Время проверки</td></tr>
+        <tr><th scope="row">Verification cost</th><td>Стоимость одной проверки</td></tr>
+        <tr><th scope="row">Token consumption</th><td>Токены, которые расходует LLM-судья</td></tr>
+        <tr><th scope="row">Human review rate</th><td>Доля результатов, где нужен эксперт</td></tr>
+        <tr><th scope="row">Abstention rate</th><td>Доля результатов без вердикта верификатора</td></tr>
+      </tbody>
+    </table>
+    <p className="takeaway">Бюджет зависит от цены прогона и частоты запусков.</p>
+  </Slide>
+);
+
 function EvalRunnerRow({ name, href, stars, focus, detail }: { name: string; href: string; stars: string; focus: string; detail: string }) {
   return (
     <tr>
@@ -1170,6 +1289,7 @@ const EvalRunners: Page = () => (
         <EvalRunnerRow name="Harbor" href="https://github.com/harbor-framework/harbor" stars="7 664" focus="Агенты в терминале" detail="Контейнерные прогоны Codex, Claude Code и других CLI-агентов." />
         <EvalRunnerRow name="Microsoft Scope" href="https://github.com/microsoft/scope" stars="95" focus="Кодинговые агенты" detail="Молодой перспективный проект для прогонов Copilot и Claude Code." />
         <EvalRunnerRow name="Inspect AI" href="https://github.com/UKGovernmentBEIS/inspect_ai" stars="3 403" focus="Универсальный фреймворк" detail="Кодинговые агенты через адаптер Inspect SWE." />
+        <EvalRunnerRow name="DeepEval" href="https://github.com/confident-ai/deepeval" stars="19 856" focus="Оценка LLM-приложений" detail="Метрики результатов и траекторий агентов." />
       </tbody>
     </table>
     <p className="runner-stars-date">Звёзды GitHub на 3 декабря 2026</p>
@@ -1217,16 +1337,59 @@ const SpecDrivenEval: Page = () => (
   </Slide>
 );
 
-const OfflineOnlineEval: Page = () => (
-  <Slide sourceId="offline-online-eval">
-    <h2 style={{ top: 12 }}>Offline и online eval</h2>
-    <table className="strategy-table online-offline-table">
-      <thead><tr><th scope="col">Критерий</th><th scope="col">Offline eval</th><th scope="col">Online eval</th></tr></thead>
+function SddMetricRow({ label, spec = false, implementation = false }: { label: string; spec?: boolean; implementation?: boolean }) {
+  return (
+    <tr>
+      <th scope="row">{label}</th>
+      <td aria-label={spec ? 'Проверяем' : 'Вне этапа'}>{spec ? '✓' : ''}</td>
+      <td aria-label={implementation ? 'Проверяем' : 'Вне этапа'}>{implementation ? '✓' : ''}</td>
+    </tr>
+  );
+}
+
+const SddEvalMetrics: Page = () => (
+  <Slide sourceId="sdd-eval-metrics">
+    <h2 style={{ top: 12 }}>Метрики SDD-эвалов</h2>
+    <table className="strategy-table sdd-metrics-table">
+      <thead><tr><th scope="col">Метрика</th><th scope="col">Spec eval</th><th scope="col">Implementation eval</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Задачи</th><td>Подготовленный набор</td><td>Текущие задачи команды</td></tr>
-        <tr><th scope="row">Условия</th><td>Фиксированная среда</td><td>Реальные рабочие прогоны</td></tr>
-        <tr><th scope="row">Когда</th><td>До внедрения и при правках</td><td>В работе или после ревью</td></tr>
-        <tr><th scope="row">Что узнаём</th><td>Как агент справляется в одинаковых условиях</td><td>Как агент справляется в повседневной работе</td></tr>
+        <SddMetricRow label="Полнота требований" spec implementation />
+        <SddMetricRow label="Корректность требований" spec />
+        <SddMetricRow label="Выявление скрытых требований" spec />
+        <SddMetricRow label="Отсутствие выдуманных требований" spec />
+        <SddMetricRow label="Соблюдение архитектуры" spec implementation />
+        <SddMetricRow label="Согласованность требований" spec />
+        <SddMetricRow label="Тестируемость требований" spec />
+        <SddMetricRow label="Соответствие реализации спецификации" implementation />
+        <SddMetricRow label="Функциональная корректность" implementation />
+        <SddMetricRow label="Отсутствие регрессий" implementation />
+        <SddMetricRow label="Соблюдение требований безопасности" spec implementation />
+      </tbody>
+    </table>
+    <p className="sdd-metrics-note"><strong>Hidden Requirements Recall</strong> — доля заданных скрытых требований, выявленных в диалоге.</p>
+  </Slide>
+);
+
+const OnlineEvalSection: Page = () => (
+  <Slide sourceId="online-eval-section" variant="divider">
+    <h2>Онлайн-эвалы</h2>
+  </Slide>
+);
+
+const OnlineEvalMetrics: Page = () => (
+  <Slide sourceId="online-eval-metrics">
+    <h2 style={{ top: 12 }}>Метрики онлайн-эвалов</h2>
+    <table className="strategy-table online-metrics-table">
+      <thead><tr><th scope="col">Метрика</th><th scope="col">Что измеряем</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Task Success Rate</th><td>Доля задач, выполненных по критериям приёмки</td></tr>
+        <tr><th scope="row">Human Intervention Rate</th><td>Как часто разработчик вмешивается в работу агента</td></tr>
+        <tr><th scope="row">MR Acceptance Rate</th><td>Доля принятых MR</td></tr>
+        <tr><th scope="row">Rework Rate</th><td>Как часто результат приходится дорабатывать</td></tr>
+        <tr><th scope="row">Time to Completion</th><td>Сколько времени занимает задача</td></tr>
+        <tr><th scope="row">Cost per Task</th><td>Во сколько обходится выполнение задачи</td></tr>
+        <tr><th scope="row">Regression Rate</th><td>Как часто после изменений возникают регрессии</td></tr>
+        <tr><th scope="row">Convention Compliance</th><td>Соответствие результата стандартам компании</td></tr>
       </tbody>
     </table>
   </Slide>
@@ -1234,18 +1397,35 @@ const OfflineOnlineEval: Page = () => (
 
 const OnlineEvalLoop: Page = () => (
   <Slide sourceId="online-eval-loop">
-    <h2 style={{ top: 12 }}>Online eval в работе команды</h2>
-    <p className="lead">Смотрим, приняли ли PR, сколько было доработок<br />и вмешательств инженера.</p>
-    <div className="harness-test-flow online-eval-flow">
-      <p>Прогоняем<br />offline eval</p>
-      <span aria-hidden="true">→</span>
-      <p>Внедряем<br />изменение</p>
-      <span aria-hidden="true">→</span>
-      <p>Оцениваем<br />работу агента</p>
-      <span aria-hidden="true">→</span>
-      <p>Из сбоя делаем<br />новую задачу</p>
+    <h2 style={{ top: 12 }}>Как замыкается цикл eval</h2>
+    <div className="online-eval-cycle" role="group" aria-label="Цикл оценки с возвратом в офлайн-набор">
+      <ol>
+        <li><h3>Офлайн-эвал</h3><p>Прогоняем корпоративный бенчмарк</p></li>
+        <li><h3>Внедряем изменения</h3><p>Обновляем модели, агентов, скиллы и MCP</p></li>
+        <li className="is-online"><h3>Онлайн-эвал</h3><p>Оцениваем работу агента на реальных задачах</p></li>
+        <li><h3>Разбираем сбои</h3><p>Добавляем регрессионные задачи в набор</p></li>
+      </ol>
+      <div className="online-eval-return" aria-hidden="true" />
     </div>
-    <p className="takeaway">Добавляем задачу в offline-набор и повторяем прогон.</p>
+  </Slide>
+);
+
+const EvalRunHistory: Page = () => (
+  <Slide sourceId="eval-run-history">
+    <h2 style={{ top: 12 }}>История eval-прогонов</h2>
+    <p className="eval-history-context">Harbor пишет результаты в папки. Хотим сравнивать метрики по версиям харнеса.</p>
+    <table className="strategy-table eval-history-table">
+      <thead><tr><th scope="col">Инструмент</th><th scope="col">Офлайн-прогоны</th><th scope="col">Онлайн-эвалы и история</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Harbor</th><td>Раннер, результаты и траектории</td><td>История отдельных офлайн-прогонов</td></tr>
+        <tr><th scope="row">Langfuse</th><td>Датасеты и сравнение прогонов</td><td>Автооценка трейсов и её динамика</td></tr>
+        <tr><th scope="row">Arize Phoenix</th><td>Импорт через <a className="harbor-plugin" href="https://github.com/Arize-ai/phoenix/blob/main/.agents/skills/phoenix-harbor/SKILL.md" target="_blank" rel="noreferrer">плагин Harbor</a></td><td>Оценки трейсов и сессий через SDK</td></tr>
+        <tr><th scope="row">W&amp;B Weave</th><td>Эксперименты и трейсы</td><td>Автооценка и мониторинг трейсов</td></tr>
+        <tr><th scope="row">MLflow</th><td>Параметры, метрики и артефакты</td><td>Оценка трейсов и мониторинг метрик</td></tr>
+        <tr><th scope="row">Grafana + своё хранилище</th><td>Свой импорт результатов</td><td>История метрик, трейсы через Tempo</td></tr>
+      </tbody>
+    </table>
+    <p className="eval-history-next">Скоро попробуем собирать историю в одном сервисе.</p>
   </Slide>
 );
 
@@ -1258,6 +1438,20 @@ const ConclusionsSection: Page = () => (
 const Conclusions: Page = () => (
   <Slide sourceId="conclusions">
     <h2 style={{ top: 12 }}>Выводы</h2>
+    <ul className="spaced conclusions-list">
+      <li>
+        <Steps><Step><strong>Эвалы — автотесты корпоративного харнеса</strong> и стратегический актив компании.</Step></Steps>
+      </li>
+      <li>
+        <Steps><Step>Эвалы — <strong>обязательное условие перехода на более высокие уровни автономности.</strong></Step></Steps>
+      </li>
+      <li>
+        <Steps><Step><strong>SDD помогает разделить эвалы по этапам.</strong> Отдельно проверяем, как агент формирует спецификацию и как реализует её.</Step></Steps>
+      </li>
+      <li>
+        <Steps><Step>Большинству команд, которые развивают свой харнес, рано или поздно понадобятся <strong>собственные эвалы.</strong></Step></Steps>
+      </li>
+    </ul>
   </Slide>
 );
 
@@ -1287,8 +1481,8 @@ export const notes: (string | undefined)[] = [
   "Вебпрактик — веб-интегратор для корпораций. Показать клиентов на слайде. Слайд и логотипы перенесены из презентации TechWeek.",
   "Коротко представить продуктовые направления: Кордон AI — ИИ-шлюз в контуре компании, Артель AI — сотрудники и агенты на одной доске, TalentMind — оценка soft skills и совместимости по интервью. Формулировки и логотипы перенесены из презентации TechWeek.",
   "Сразу обозначить рамку: не говорим об eval продуктовых агентов. Разбираем eval для кодинговых агентов и их harness. Схемы иллюстрируют различие между задачей продуктового агента и изменением кода.",
-  "Попросить поднять руки тех, у кого в компании уже есть eval для харнеса кодинговых агентов. Затем спросить, кто писал eval для скиллов. Дать аудитории время ответить.",
-  "Две части доклада: зачем нужен корпоративный eval и как его строить.",
+  "Открыть первый вопрос и дать аудитории время ответить. Затем открыть второй вопрос и снова дать время поднять руки.",
+  "Сначала поговорим о том, зачем команде корпоративный eval, потом — как его построить. Тема большая, и за один доклад успеем разобрать основу. Покажу, как мы сами начинали и что увидели на практике.",
   "Перейти к разделу «Зачем нужен корпоративный eval / benchmark».",
   "Рабочая классификация для этого доклада. LLM находится внутри агентного движка — hard harness. Soft harness — skills, инструкции, workflows и MCP. Корпоративный harness дополняет их инженерной средой и практиками компании. Допустим, агент меняет эндпоинт. Скилл подсказывает, как внести изменение в этом проекте. Контракт OpenAPI задаёт формат ответа. На стенде с тестовыми данными агент может отправить запрос и проверить ответ, а CI прогоняет тесты и линтер для пул-реквеста. Контракт, стенд и автоматические проверки входят в инженерную среду команды. Вложенность — наглядная схема уровней, а не утверждение об обязательной архитектуре любого продукта.",
   "Четыре фактора из канвы автора: независимость от моделей, накопление знаний, масштабируемость и конкурентное преимущество. Возможность менять LLM сохраняет накопленные инженерные компетенции. Практики формализуются в инструкциях, skills, инструментах и проверках. Улучшение harness действует сразу на многих разработчиков и агентов. Одинаковые модели не гарантируют одинакового результата у разных компаний.",
@@ -1306,7 +1500,7 @@ export const notes: (string | undefined)[] = [
 
 Регрессионные прогоны нужны регулярно, даже если модель и харнес не меняли. После изменения архитектуры проекта скиллы могут устареть. Агент хуже ориентируется в коде, делает дополнительные запросы и чаще вызывает инструменты. Это может ухудшить качество, увеличить время и стоимость. По результатам прогона видно, где агенту нужно объяснить новую архитектуру.`,
   "Мы можем менять харнес так же, как меняем код приложения, и после каждой правки запускать автопроверки. Eval прогоняет агента на наших задачах. Сравнение с базовой версией показывает, где ухудшилось качество, пока изменение ещё можно доработать перед внедрением.",
-  "Попросить зал поднять руки, дать время ответить и открыть второй пункт. Когда агент работает сам, человек перестаёт проверять каждый шаг. Eval позволяет автоматически проверять результат и замечать, где падает качество.",
+  "Открыть вопрос, попросить зал поднять руки и дать время ответить. Затем открыть вывод. Когда агент работает сам, человек перестаёт проверять каждый шаг. Eval позволяет автоматически проверять результат и замечать, где падает качество.",
   "И публичный бенчмарк, и свой eval позволяют сравнить модели на одном наборе задач. Публичный набор даёт ориентир по результатам других команд. Как только вопрос касается наших задач, кода или скиллов, запускаем свой eval. Например, после изменения архитектуры повторяем прогон и проверяем, решает ли агент те же задачи с прежним качеством.",
   `Спросить зал, нужно ли инвестировать в eval. Сделать паузу и открыть второй вопрос.
 
@@ -1318,7 +1512,7 @@ export const notes: (string | undefined)[] = [
   "Харнес меняется вместе с проектом. На своих задачах мы видим, какой эффект дают правки и где падает качество. По мере роста автономности эти проверки становятся частью разработки харнеса. После каждой правки запускаем eval и по результатам решаем, что улучшать дальше. Если вкладываемся в развитие харнеса, закладываем и свой eval.",
   "Покажу, как мы подошли к eval на двух проектах. Разберём три решения, которые приходится принимать на практике: какие задачи дать агенту, где он будет работать и по каким правилам мы примем результат. В конце каждого блока вернусь к нашему опыту.",
   "Мы начали с двух проектов, которые сильно различаются по стеку и по тому, как устроена разработка. Пока сделали два отдельных набора eval. В каждом остаются свои типовые задачи, способ поднять среду и правила приёмки. Если понадобится сводка, можно договориться об общем формате результата. Динамику качества, стоимости и скорости лучше читать относительно базового прогона каждого проекта.",
-  "Покажем три части eval на одной условной задаче. Представьте очередь печати из двух заданий. Нажимаем отмену для первого, но оно остаётся в списке. Агент получает версию кода с ошибкой и виртуальный принтер с подготовленной очередью. Чтобы проверить правку, автотест отменяет первое задание и проверяет, что в очереди осталось ровно второе. Ту же задачу можно повторить с другой моделью или харнесом.",
+  "Покажем три части eval на одной задаче. Перед прогоном запускаем версию приложения с ошибкой и кладём в тестовую очередь два задания. Запрашиваем отмену первого, но оно остаётся в списке. Агент исправляет код, а автотест повторяет отмену на тех же данных и проверяет, что осталось только второе задание. Так сравниваем разные модели и версии харнеса в одинаковых условиях.",
   `Дальше я буду ссылаться на разные бенчмарки. У их авторов уже есть опыт, который можно использовать при сборке своего eval. Они находили ошибки в условиях задач, среде и верификаторах, исправляли их и описывали, что сработало.
 
 Например, в SWE-Bench Pro V2 проверяют каждую задачу с эталонной правкой и без неё. В DeepSWE v1.1 оценивают правку в чистой среде. Авторы Terminal-Bench 4.1 пересчитали оценки по сохранённым результатам после обновления верификаторов. В FrontierCode 2.0 можно посмотреть, как мейнтейнеры формулируют критерии приёмки кода. По названиям на слайде можно открыть первоисточники.`,
@@ -1327,33 +1521,37 @@ export const notes: (string | undefined)[] = [
   "Плюсы и ограничения подсказывают, какие способы сочетать. У закрытой задачи уже есть проверенный результат, а среду приходится восстанавливать. Задачи из бэклога дают актуальный контекст, а принятое решение появится позже. Кейсы по сбоям полезны для регрессий, а репрезентативность набора дают и типовые задачи команды. Дальше разберём примеры каждой группы. Основа раскладки — обсуждение https://chatgpt.com/share/6b1098ec-e520-83ed-8f0c-8068b4b75439",
   "С закрытой задачей у нас уже есть принятый PR. Восстанавливаем версию до правки и контекст, которым действительно мог пользоваться агент. Проверяем, что на этом снимке работают нужные инструменты и скиллы. Для задачи из бэклога фиксируем стартовое состояние, пока оно доступно. Когда появляется принятое решение, на нём можно подтвердить, что проверка работает. В обоих случаях готовый патч остаётся у проверяющего.",
   "Допустим, после правки агента отмена одного задания очищает всю очередь. Сохраняем исходную задачу и очередь из двух заданий. Проверяем, что исчезает только отменённое. Этот сценарий можно повторить после обновления скилла или инструкции. Такие задачи хорошо защищают от известных сбоев, а типовую работу измеряем отдельными примерами.",
-  "У задачи из спецификации уже есть сформулированное требование. Для отмены печати берём контракт API и проверяем обещанное поведение. Экспертная задача начинается с навыка, который нас волнует. Если это соблюдение границ модуля, тимлид строит сценарий, в котором важно изменить реализацию внутри очереди и сохранить внешний контракт.",
+  "Экспертная задача начинается с навыка, который хотим проверить. Например, тимлид предлагает изменить логику статусов в очереди печати. Задача покажет, сумеет ли агент ограничить правку нужным модулем и сохранить совместимость со старыми клиентами API.",
   "Синтетика отвечает за новые постановки, мутации создают известный дефект в рабочем коде, шаблоны дают варианты одной постановки. Для очереди можно менять размер и позицию записи, сохраняя правило отмены. Прогоняем проверки на исходном и исправленном вариантах. Так видим, что задача решаема и проверка замечает именно внесённый дефект.",
   "Переигрываем закрытую задачу на коммите до её решения. С тех пор очередь печати перенесли в другой модуль и обновили скилл навигации. Если конфигурация харнеса и скиллы лежат в том же репозитории, откат может вернуть и их прежние версии. Даже с отдельно подключённым новым харнесом мы меряем его работу на старой архитектуре. Фиксированный снимок полезен для воспроизведения случая и сравнения конфигураций в одинаковых условиях. Для оценки работы на текущем проекте нужен и свой актуальный набор. Эксперт выбирает сценарий под нынешнюю архитектуру и задаёт критерии. Задачи можно написать руками или с помощью генерации под ревью эксперта. При обновлении среды сверяем, что условие и проверки по-прежнему проверяют то же поведение.",
-  "Цвет показывает привязку к старому коммиту. Красный — обычно нужен исторический снимок, жёлтый — зависит от условий, зелёный — сценарий можно поставить на текущем коде. Закрытые задачи и зафиксированный бэклог обычно стартуют с исторического снимка. Сбой переносим, если он ещё воспроизводится на текущей версии. Спецификацию можно использовать, пока действует контракт. Для синтетики важна версия кода на входе. Экспертные сценарии, мутации, шаблоны и заимствованные идеи можно заново собирать в актуальной среде.",
+  "Цвет показывает привязку к старому коммиту. Красный — обычно нужен исторический снимок, жёлтый — зависит от условий, зелёный — сценарий можно поставить на текущем коде. Закрытые задачи и зафиксированный бэклог обычно стартуют с исторического снимка. Сбой переносим, если он ещё воспроизводится на текущей версии. Для синтетики важна версия кода на входе. Экспертные сценарии, мутации, шаблоны и заимствованные идеи можно заново собирать в актуальной среде.",
   "На актуальном коде стареет и сам набор задач. Это dataset drift. Задачу могли решить, упростить новым компонентом или снять с повестки. Новая архитектура и бизнес-требования могут изменить смысл проверки. После обновления кода прогоняем No-op без изменений от агента. Если проверка уже даёт зачёт, выясняем, выполнено ли требование в исходном коде и достаточно ли строг верификатор. По результату обновляем постановку, проверку или состав набора. Обсуждение https://chatgpt.com/share/6b10ac62-73e8-83eb-99ef-ce13e636bc84",
   "По нашему опыту, агент полезен на черновой стадии. По тикету и PR он собирает условие, набрасывает тесты и ищет граничные случаи. Качество пока нестабильно, поэтому инженер тщательно проверяет каждую задачу и каждый верификатор. Прогоняем тесты на исходном коде, эталонной правке и альтернативном корректном решении. Возможно, мы ещё не нашли достаточно хорошие скиллы для этой работы.",
   "Мы начали использовать SDD. Этот подход позволяет оценивать отдельно два результата. Сначала даём агенту исходный запрос и смотрим, получилась ли полная и проверяемая спецификация. Для отмены печати в ней нужно описать, какие задания можно отменять и что после отмены происходит с очередью. Затем даём агентам одну согласованную спецификацию и сравниваем реализации по одинаковым проверкам. Так проще найти источник ошибки и менять инструменты на двух этапах независимо. Дальше покажу, какую задачу мы выбрали для своего eval.",
-  "Для одного проекта придумали объёмную фичу специально для eval и оставили её за рамками продуктовых планов. При этом постановка тесно связана с существующими сущностями проекта. Агенту приходится учитывать реальные связи в коде. Из одной идеи получается серия связанных доработок, на которых мы проверяем и настраиваем харнес. Дальше разберём, что нужно поднять для таких прогонов.",
+  "Для одного проекта придумали объёмную фичу специально для eval и оставили её за рамками продуктовых планов. Она опирается на существующие сущности и реальные связи в коде. Пока из этой идеи сделали четыре задачи. Вместе они затрагивают разные части проекта, а каждая проверяет свой аспект реализации. На этой серии проверяем и настраиваем харнес. Дальше разберём, что нужно поднять для таких прогонов.",
   "Переходим к среде. Разберём, из чего она состоит, что фиксировать для сравнения и когда переходить от быстрого прогона к диагностике. Обсуждения https://chatgpt.com/share/6b10a3a9-bbb4-83ea-9668-2af3f136a965 и https://chatgpt.com/share/6b10ac62-73e8-83eb-99ef-ce13e636bc84",
-  "Среда определяет, что агент видит, чем может пользоваться и сколько ресурсов у него есть. Для задачи об очереди печати это код проекта и зависимости, виртуальный принтер, очередь с тестовыми записями, доступная документация и инструменты, например CLI и логи. Права и лимиты тоже влияют на результат. Для каждой задачи выбираем существенные компоненты.",
-  "Для правки чистой логики часто хватает отдельной рабочей копии с зависимостями и тестами. Для очереди печати поднимаем те сервисы, которые участвуют в отмене, либо заменяем их контролируемыми заглушками, если реальная интеграция не входит в критерии. Для сквозного сценария понадобится более полный стенд, например UI с браузером и нужными сервисами. Определяем состав по условиям реальной работы и по тому, что проверяем.",
+  "Среда определяет, что агент видит, чем может пользоваться и сколько ресурсов у него есть. В примере с очередью фиксируем версию кода и зависимости, а перед каждым прогоном загружаем одни и те же тестовые задания. Агент может запустить приложение и посмотреть логи. Права и лимиты тоже влияют на результат. Для каждой задачи выбираем существенные компоненты.",
+  "Рекомендую начинать с dev-стенда проекта и мокать зависимости по ходу настройки. Для проверки логики отмены достаточно заранее заполнить очередь тестовыми заданиями и запустить локальный тест. Если задача зависит от работы конкретного сервиса, поднимаем этот сервис на стенде. Быстрая обратная связь позволяет агенту сделать больше итераций за то же время.",
+  "Если результат правки виден после локального теста, агент сразу может проверить следующую гипотезу. Если для обратной связи каждый раз нужно отправить код, дождаться CI/CD и прогона на стенде, за то же время агент успеет сделать меньше итераций. Теперь разберём, что сохранить, чтобы быстрые прогоны можно было сравнивать.",
   "Сохраняем точный SHA коммита, версии скиллов, верификаторов, сервисов и библиотек, настройки харнеса и лимиты. Это нужно и на актуальном коде, чтобы потом восстановить условия прогона. Для параллельных запусков изолируем рабочие копии и состояние сервисов. Перед прогоном проверяем, что стенд поднялся. Если не стартовала база или браузер, отмечаем сбой инфраструктуры отдельно от результата агента.",
-  "Если сравниваем модели или версии скилла, оставляем стенд одинаковым. Если проверяем пользу более быстрого запуска тестов или доступа к логам, меняем этот элемент и сохраняем остальную конфигурацию. При том же бюджете быстрый отклик позволяет агенту проверить больше гипотез. Для истории сохраняем версию задачи, среды и верификатора. Стабильный контрольный набор можно держать рядом со сценариями на актуальном коде.",
+  "Если хотим измерить вклад конкретного изменения, с самого начала планируем контролируемое сравнение. Для моделей или версий скилла оставляем стенд одинаковым. Для эксперимента с быстрым тестом или доступом к логам меняем этот элемент и сохраняем остальную конфигурацию. Записываем версии задачи, среды и верификатора. Для повседневного тюнинга можно начать с быстрого прогона и перейти к строгому сравнению по сигналу.",
   "Цель этого подхода — быстро улучшать харнес на реальных задачах. При обычном изменении начинаем с актуального кода. Смотрим пороги качества и отдельные группы задач. Если они в норме, для обычной правки этого сигнала может хватить. При просадке запускаем старый и новый скилл на одном коммите с одинаковыми задачами, моделью, проверками и лимитами. Если причина всё ещё неясна, отдельно проверяем скилл и зависимые инструменты. Для критичных изменений заранее планируем парный прогон.",
-  "В первом прогоне у нас старый код и старый скилл, результат 65%. После двух обновлений результат 70%. На актуальном коммите старый скилл дал бы 80%. Прирост в истории скрыл падение качества скилла на 10 процентных пунктов. Поэтому для критичных скиллов делаем периодические A/B-прогоны и смотрим метрики по группам задач. Для длинной истории прогресса полезно сохранить отдельный небольшой контрольный набор на фиксированном окружении. Для вопроса о текущей готовности агента используем набор на актуальном коде.",
-  "Раннер поднимает среду, запускает агента и проверки, сохраняет результат. Для контейнерных задач и сравнения CLI-агентов первым я бы посмотрел Harbor. Microsoft Scope — молодой инструмент в статусе research preview. Он выглядит перспективным для экспериментов со своим eval, потому что можно сохранять профили агентов, сравнивать варианты и проверять результат по своим критериям. В документации указаны GitHub Copilot и Claude Code. Inspect AI подходит, когда уже есть разные типы оценок и кодинговые агенты подключаются через Inspect SWE. Документация Scope https://microsoft.github.io/scope/ и Inspect SWE https://inspect.aisi.org.uk/agents.html",
-  "Если результат правки виден после локального теста, агент сразу может проверить следующую гипотезу. Если для обратной связи каждый раз нужно отправить код, дождаться CI/CD и прогона на стенде, за то же время агент успеет сделать меньше итераций. Дальше покажу, какую среду мы выбрали для своих eval.",
-  "Для каждого набора берём dev-стенд своего проекта и мокаем максимум зависимостей. Например, если проверяем реакцию кода на ответ внешнего API, задаём этот ответ моком. Если проверяем саму интеграцию, поднимаем нужный сервис. Так прогоны достаточно быстрые, чтобы повторять их при тюнинге харнеса. Актуальный код можно брать в каждом новом эксперименте. Когда сравниваем варианты, повторяем базовый прогон на том же коммите и с теми же условиями. Дальше разберём, как определяем, что агент справился.",
+  "Для регулярных регрессионных проверок лучше выделить небольшой стабильный набор. Сохраняем задачи, проверки и снимок среды между прогонами. После изменения запускаем этот набор снова и сравниваем с базовым результатом. Так можем увидеть просадку по отдельным задачам и отслеживать качество во времени. Когда обновляем сам контрольный набор или среду, сохраняем новую версию и заново снимаем базовый результат.",
+  "Раннер поднимает среду, запускает агента и проверки, сохраняет результат. Для своих прогонов мы использовали Harbor. Microsoft Scope — молодой инструмент в статусе research preview. Он выглядит перспективным для экспериментов со своим eval, потому что можно сохранять профили агентов, сравнивать варианты и проверять результат по своим критериям. В документации указаны GitHub Copilot и Claude Code. Inspect AI подходит, когда уже есть разные типы оценок и кодинговые агенты подключаются через Inspect SWE. DeepEval — фреймворк для оценки LLM-приложений. В нём есть метрики выполнения задачи и использования инструментов по траектории агента. Мы пробовали DeepEval на старте. Документация Scope https://microsoft.github.io/scope/ и Inspect SWE https://inspect.aisi.org.uk/agents.html. Репозиторий DeepEval https://github.com/confident-ai/deepeval",
+  "На старте экспериментировали с DeepEval, для прогонов выбрали Harbor. Для каждого набора берём dev-стенд своего проекта и мокаем максимум зависимостей. Например, если проверяем реакцию кода на ответ внешнего API, задаём этот ответ моком. Если проверяем саму интеграцию, поднимаем нужный сервис. Так прогоны достаточно быстрые, чтобы повторять их при тюнинге харнеса. Мы выбрали адаптивный подход. Начинаем с актуального кода, а при просадке сравниваем варианты на одном коммите с одинаковыми условиями.",
   "Переходим к верификаторам. Они задают то, что eval засчитает как успешную работу. Разберём виды проверок, проверку самого верификатора и независимую итоговую оценку. Основа блока — обсуждение https://chatgpt.com/share/6b10a3a9-bbb4-83ea-9668-2af3f136a965",
-  "Начинаем с программных проверок для критериев, которые можно выразить однозначно. Юнит-тест проверяет локальную логику, интеграционный тест — взаимодействие компонентов, контрактный — обещания API, статический анализ — явно заданные правила в коде. Для замера производительности важно стабильное окружение. Оценка моделью и инженерное ревью дополняют автоматические тесты там, где есть контекст и неоднозначность. Для оценки моделью заранее задаём критерии и сверяем её с примерами инженерных оценок.",
+  "Начинаем с детерминированных проверок, которые в одинаковых условиях дают один и тот же результат. Юнит-тест проверяет локальную логику, интеграционный тест — взаимодействие компонентов, контрактный — обещания API, статический анализ — явно заданные правила в коде. На нагрузочном тесте порог может быть фиксированным, а время и пропускная способность колеблются между прогонами. Оценка моделью и инженерное ревью тоже могут различаться между проверками. Для оценки моделью заранее задаём критерии и сверяем её с примерами инженерных оценок.",
   "Вернёмся к отмене задания. Проверяем, что отменённое задание исчезло, оставшиеся идут в том же порядке и клиенты API продолжают работать. Если правило требует ограничить правку модулем очереди, это заранее известно агенту. Проверка должна принимать любую реализацию, которая даёт нужное поведение и соблюдает заявленные ограничения.",
+  "В SDD критерии зависят от этапа. Для реализации у агента уже есть согласованная спецификация. На этапе работы над спецификацией проверяем в том числе, какие требования агент сумел выяснить у заказчика. Для Hidden Requirements Recall заранее закладываем такие требования в сценарий. Например, в исходном запросе про отмену печати не сказано, можно ли отменить уже запущенное задание. Смотрим, сколько таких требований агент выявил уточняющими вопросами, и делим на общее число заложенных скрытых требований.",
   "Для бинарной задачи берём рабочее эталонное решение, исходный код без изменений и заведомо неправильную или частичную правку. В нашем примере ошибка может проявляться так, что отменённое задание исчезает вместе с остальными. Если есть два разумных способа починки, прогоняем оба, чтобы заметить привязку теста к одной реализации.",
-  "Агенту доступны условия и средства самопроверки, например тесты проекта. Раннер принимает артефакт и запускает независимую приёмку. Итоговые тесты и запись оценки защищены от изменений со стороны агента. Когда верификатор исполняет сгенерированный код, проверке нужны отдельные ограничения доступа.",
-  "У каждого проекта свои правила приёмки. То, что можно сформулировать как наблюдаемое поведение или контракт, стоит выразить автотестом, а саму проверку валидировать на корректном и ошибочном результате. Из таких правил складывается знание команды о качестве. Часть проверок пригодится и в CI, и в eval. Дальше посмотрим, какие задачи запускать при тюнинге и перед внедрением.",
+  "У каждого проекта свои правила приёмки. То, что можно сформулировать как наблюдаемое поведение или контракт, стоит выразить автотестом, а саму проверку валидировать на корректном и ошибочном результате. Из таких правил складывается знание команды о качестве. Часть проверок пригодится и в CI, и в eval.",
+  "Большую часть метрик мы формулируем сами. Команда решает, что в её задаче считается хорошим результатом и как это проверить. Когда оценивали корректность вёрстки, прогнали одну и ту же задачу на трёх моделях и вывели три скриншота рядом в отчёте. Так мы сразу видели, как каждая модель сверстала экран, и могли сравнить результаты. Формат отчёта стоит подбирать под то, как команда будет принимать решение.",
+  "Когда оцениваем стоимость eval, складываем расходы на работу агента, среду и проверку. У LLM-судьи есть свой расход токенов, а у ручного ревью — время инженера. Долю ручных проверок и долю результатов без вердикта считаем отдельно: эксперт может перепроверять и те результаты, по которым уже есть оценка. В общем бюджете учитываем также подготовку и поддержку набора. Дальше посмотрим, какие задачи запускать при тюнинге и перед внедрением.",
   "Допустим, меняем скилл работы с OpenAPI. В ходе тюнинга гоняем только задачи этого скилла. Перед внедрением запускаем полный eval харнеса. Даже если тест помог написать Codex или Claude Code, оформляем задачу и верификатор в формате общего раннера. Так одну задачу можно запускать отдельно и включать в полный прогон. Если скилл и его проверки подходят нескольким проектам, переиспользуем этот набор, а каждый проект дополняет его своими сценариями.",
-  "Offline eval запускаем на подготовленном наборе. Задачи могут быть взяты из реальной работы, а условия каждого прогона фиксируем для сравнения. В online eval оцениваем то, как агент уже отработал на живой задаче команды. Можно сделать это после ревью, когда известен результат. Разбор терминов https://docs.langchain.com/langsmith/evaluation-types и исходное обсуждение https://chatgpt.com/share/6b109c42-c644-83ed-89ce-18f73d6ae104",
-  "Например, перед внедрением скилл прошёл offline-проверку отмены печати. Позже на ревью реального PR заметили, что после отмены меняется порядок оставшихся заданий. Восстанавливаем исходное состояние, добавляем проверку порядка и включаем этот случай в offline-набор. В следующих прогонах он покажет, вернулась ли ошибка. В online eval приёмка, доработки и вмешательства помогают искать такие случаи. Время и стоимость замеряем отдельно от качества решения.",
+  "Переходим к задачам, которые команда отдаёт агенту в повседневной работе. Их результат можно оценить и после ревью, когда уже известно, приняли ли правку и сколько пришлось доделать.",
+  "На уровне задачи смотрим, достиг ли агент цели и понадобилось ли вмешательство разработчика. На ревью видим, приняли ли MR, вернули ли его на доработку и соблюдены ли стандарты. Отдельно следим за регрессиями, временем и стоимостью выполнения. Исходное обсуждение https://chatgpt.com/share/6b109c42-c644-83ed-89ce-18f73d6ae104",
+  "Например, перед внедрением скилл прошёл офлайн-проверку отмены печати. Позже на ревью реального PR заметили, что после отмены меняется порядок оставшихся заданий. Восстанавливаем исходное состояние, добавляем проверку порядка и включаем этот случай в офлайн-набор. В следующих прогонах он покажет, вернулась ли ошибка.",
+  "У нас Harbor пишет результаты в папки отдельных прогонов. Хотим собирать историю в одном месте, чтобы видеть, как меняются качество, время и стоимость при обновлениях харнеса, и возвращаться к деталям прошлых сбоев. Эти варианты хранения пока не пробовали. У Arize Phoenix есть плагин arize-phoenix: он сохраняет результаты и переводит траектории Harbor в трейсы. Для онлайн-оценок нужно отдельно собрать телеметрию агента и связать её с результатами из GitLab и трекера задач. Harbor Hub тоже умеет принимать результаты прогонов. Сравнение https://chatgpt.com/share/6b10b451-8374-83eb-b794-f1f67e076cf7. Документация плагина https://github.com/Arize-ai/phoenix/blob/main/.agents/skills/phoenix-harbor/SKILL.md. Harbor Hub https://www.harborframework.com/news/job-result-sharing",
   undefined,
   undefined,
   "Поблагодарить аудиторию. Слева QR-код Telegram-канала techlead_stream, справа QR-код голосования TeamLead Conf: https://t.me/tlconf_bot?start=vote11230516. Предложить оставить отзыв и задать вопросы.",
@@ -1389,7 +1587,7 @@ export default [
   TaskSources,
   TasksFromDelivery,
   TasksFromFailures,
-  TasksFromRequirements,
+  TasksFromExperts,
   GeneratedTasks,
   TaskEnvironmentDrift,
   TaskEnvironmentComparison,
@@ -1399,23 +1597,27 @@ export default [
   OurEvalTasks,
   EvalEnvironmentsSection,
   EvalEnvironmentAnatomy,
-  EvalEnvironmentOptions,
+  EvalEnvironmentRecommendation,
+  EvalFeedbackLoops,
   EvalEnvironmentSetup,
   EvalEnvironmentMeasurement,
   EvalAdaptiveApproach,
-  EvalAdaptiveControls,
+  EvalRegressionBaseline,
   EvalRunners,
-  EvalFeedbackLoops,
   OurEvalEnvironments,
   EvalVerifiersSection,
   EvalVerifierOptions,
   EvalVerifierCriteria,
+  SddEvalMetrics,
   EvalVerifierValidation,
-  EvalVerifierIsolation,
   OurEvalVerifiers,
+  EvalMetricsAndReports,
+  EvalEconomics,
   EvalPyramid,
-  OfflineOnlineEval,
+  OnlineEvalSection,
+  OnlineEvalMetrics,
   OnlineEvalLoop,
+  EvalRunHistory,
   ConclusionsSection,
   Conclusions,
   Closing,
